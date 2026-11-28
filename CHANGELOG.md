@@ -5,6 +5,21 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Numerical chan
 
 ## [Unreleased]
 
+### American capability qualification (#120)
+
+- Qualify the delivered American/Bermudan API at implementation `4959ab4`.
+  All 572 frozen price outcomes, 920 Greek rows and three 30-row inverse
+  settings replay byte-identically to the retained candidate in both
+  development and release profiles. Unresolved references, refusals and
+  strict-target gaps are retained with explicit dispositions; see the
+  [qualification dossier](docs/american-qualification.md).
+- Add a public-package American consumer whose exact-word record the ordinary
+  suite checks natively and in bytecode on all three CI platforms, and which
+  `candidate_artifact.py` now requires from an isolated installed source
+  archive. Add `qualify_american.py` with failure controls.
+- No library source, served value, dependency, determinism digest or default CI
+  workload changes. No release, tag or acceptance decision is made.
+
 ### Enclosed exponential scratch (#119)
 
 - Reuse bounded call-owned packing storage within both enclosure precisions'
