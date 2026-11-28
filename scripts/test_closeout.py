@@ -7,7 +7,8 @@ from pathlib import Path
 import tempfile
 import unittest
 from candidate_artifact import (verify_notices, verify_origin, EXCHANGE_FIELDS,
-                                exchange_input, verify_exchange_replay)
+                                exchange_input, verify_exchange_replay,
+                                verify_american_replay)
 from check_experimental import check, CATEGORIES, PLATFORMS
 
 
@@ -35,6 +36,20 @@ class Controls(unittest.TestCase):
                 exchange_input(bad,expected)
         with self.assertRaisesRegex(RuntimeError,'reference outcome'):
             exchange_input(rows,expected.replace('served 0x0p+0 0x0p+0','unknown'))
+
+    def test_american_replay_controls(self):
+        expected='installed-american\tv1\t0.3.0\na:put\testimated\t4000000000000000\nb\tinvalid_input\tspot\n'
+        self.assertEqual(verify_american_replay(expected,expected),
+                         {'estimated':1,'invalid_input':1})
+        lines=expected.splitlines()
+        for observed in ['',lines[0],expected+expected,'\n'.join([lines[0],lines[2],lines[1]]),
+                         expected.replace('4000000000000000','4000000000000001'),
+                         expected.replace('invalid_input','admitted')]:
+            with self.subTest(observed=observed),self.assertRaisesRegex(RuntimeError,'replay differs'):
+                verify_american_replay(expected,observed)
+        for bad in ['',expected.replace('v1','v2'),expected+lines[1]+'\n']:
+            with self.subTest(bad=bad),self.assertRaisesRegex(RuntimeError,'invalid American'):
+                verify_american_replay(bad,bad)
 
     def test_notice_integrity(self):
         with tempfile.TemporaryDirectory() as tmp:

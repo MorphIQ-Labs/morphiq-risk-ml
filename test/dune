@@ -399,6 +399,32 @@
  (modules installed_consumer)
  (libraries morphiq_risk))
 
+(executable
+ (name installed_american)
+ (modules installed_american)
+ (modes byte exe)
+ (libraries morphiq_risk))
+
+(rule
+ (with-stdout-to
+  installed_american.native.out
+  (run %{exe:installed_american.exe})))
+
+(rule
+ (with-stdout-to
+  installed_american.bytecode.out
+  (run %{exe:installed_american.bc})))
+
+; Native/bytecode and three-platform exact-word replay of public American
+; outcomes. Accuracy is owned by the frozen reference campaigns, not this record.
+
+(rule
+ (alias runtest)
+ (action
+  (progn
+   (diff installed_american.expected installed_american.native.out)
+   (diff installed_american.expected installed_american.bytecode.out))))
+
 (rule
  (alias runtest)
  (deps
@@ -407,6 +433,12 @@
   ../scripts/check_experimental.py)
  (action
   (run python3 %{dep:../scripts/test_closeout.py})))
+
+(rule
+ (alias runtest)
+ (deps ../scripts/qualify_american.py)
+ (action
+  (run python3 %{dep:../scripts/test_qualify_american.py})))
 
 (library
  (name float_score)
