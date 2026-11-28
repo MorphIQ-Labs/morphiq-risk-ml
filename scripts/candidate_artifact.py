@@ -99,6 +99,42 @@ def exchange_replay(source,consumer,consumer_opam,env):
                       'references are reused, not independently regenerated here.')
 
 
+AMERICAN_OUTCOMES={'admitted','invalid_input','estimated','estimate','unavailable','failure',
+                   'accuracy_not_demonstrated','certified','refused'}
+
+
+def verify_american_replay(expected,observed):
+    """Exact public-record identity; header names the frozen consumer schema."""
+    lines=expected.splitlines()
+    if not lines or not lines[0].startswith('installed-american\tv1\t') or len(set(lines))!=len(lines):
+        raise RuntimeError('invalid American expected record')
+    if observed.splitlines()!=lines:
+        raise RuntimeError('installed American replay differs from qualified record')
+    fields=[line.split('\t') for line in lines[1:]]
+    return dict(Counter(f[1] if len(f)>1 and f[1] in AMERICAN_OUTCOMES else 'control' for f in fields))
+
+
+def american_replay(source,consumer,consumer_opam,env):
+    program=consumer/'american.ml'
+    program.write_bytes((source/'test/installed_american.ml').read_bytes())
+    reference=source/'test/installed_american.expected'
+    expected=reference.read_text()
+    reports={}
+    for compiler,mode in [('ocamlopt','native'),('ocamlc','bytecode')]:
+        exe=consumer/('american-'+mode)
+        run(consumer_opam+['ocamlfind',compiler,'-package','morphiq_risk_ml','-linkpkg',
+                          '-o',str(exe),str(program)],cwd=consumer,env=env)
+        observed=run([str(exe)],cwd=consumer,env=env,timeout=1800)
+        counts=verify_american_replay(expected,observed)
+        output=consumer/('american-'+mode+'.txt');output.write_text(observed+'\n')
+        reports[mode]=dict(records=len(expected.splitlines()),classes=counts,
+                           output_sha256=sha(output),matches_qualified=True)
+    return dict(reference_sha256=sha(reference),consumer_sha256=sha(program),modes=reports,
+                scope='Installed public American/Bermudan price, cash, Bermudan, piecewise, '
+                      'certified-reduction, Greek, inverse, Batch.American and Planner.American '
+                      'exact-word record; a replay/portability control, not an accuracy reference.')
+
+
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--version',action='version',version='candidate artifact schema 1')
@@ -152,6 +188,7 @@ def main():
     if versions['native']!=versions['bytecode']: raise RuntimeError('installed versions differ')
     if versions['native']!=declared: raise RuntimeError('installed version differs from source declaration')
     exchange=exchange_replay(source,consumer,consumer_opam,env)
+    american=american_replay(source,consumer,consumer_opam,env)
     files={str(p.relative_to(destination)):sha(p) for p in sorted(prefix.rglob('*')) if p.is_file()}
     (destination/'build.log').write_text('\n'.join(logs)+'\n')
     report=dict(commit=commit,tree=run(['git','rev-parse',commit+'^{tree}']),package_version=versions['native'],
@@ -163,6 +200,7 @@ def main():
                 installed_packages=run(['opam','list','--switch='+args.switch,'--installed','--columns=name,version','--short']),
                 lock_sha256=sha(source/'morphiq_risk_ml.opam.locked'),tool_sha256=sha(__file__),
                 exchange_replay=exchange,
+                american_replay=american,
                 scope='Candidate artifact validation from pinned source; no release/tag, human acceptance, or cross-platform binary reproducibility claim.')
     (destination/'report.json').write_text(json.dumps(report,indent=2)+'\n')
     print(json.dumps(dict(commit=commit,archive=str(archive),report=str(destination/'report.json'),version=versions['native'])))
