@@ -99,6 +99,10 @@ def exchange_replay(source,consumer,consumer_opam,env):
                       'references are reused, not independently regenerated here.')
 
 
+AMERICAN_OUTCOMES={'admitted','invalid_input','estimated','estimate','unavailable','failure',
+                   'accuracy_not_demonstrated','certified','refused'}
+
+
 def verify_american_replay(expected,observed):
     """Exact public-record identity; header names the frozen consumer schema."""
     lines=expected.splitlines()
@@ -106,7 +110,8 @@ def verify_american_replay(expected,observed):
         raise RuntimeError('invalid American expected record')
     if observed.splitlines()!=lines:
         raise RuntimeError('installed American replay differs from qualified record')
-    return dict(Counter(line.split('\t')[1] if '\t' in line else '-' for line in lines[1:]))
+    fields=[line.split('\t') for line in lines[1:]]
+    return dict(Counter(f[1] if len(f)>1 and f[1] in AMERICAN_OUTCOMES else 'control' for f in fields))
 
 
 def american_replay(source,consumer,consumer_opam,env):

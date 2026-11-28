@@ -41,6 +41,8 @@ class Controls(unittest.TestCase):
         expected='installed-american\tv1\t0.3.0\na:put\testimated\t4000000000000000\nb\tinvalid_input\tspot\n'
         self.assertEqual(verify_american_replay(expected,expected),
                          {'estimated':1,'invalid_input':1})
+        self.assertEqual(verify_american_replay(expected+'c\ttrue\n',expected+'c\ttrue\n'),
+                         {'estimated':1,'invalid_input':1,'control':1})
         lines=expected.splitlines()
         for observed in ['',lines[0],expected+expected,'\n'.join([lines[0],lines[2],lines[1]]),
                          expected.replace('4000000000000000','4000000000000001'),

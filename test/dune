@@ -411,9 +411,17 @@
   (run %{exe:installed_american.exe})))
 
 (rule
- (with-stdout-to
-  installed_american.bytecode.out
-  (run %{exe:installed_american.bc})))
+ (targets installed_american.bytecode.out)
+ (deps
+  ../lib/dllmorphiq_risk_stubs%{ext_dll}
+  ../lib/fp/dllmorphiq_fp_stubs%{ext_dll})
+ (action
+  (setenv
+   CAML_LD_LIBRARY_PATH
+   ../lib:../lib/fp:%{env:CAML_LD_LIBRARY_PATH=}
+   (with-stdout-to
+    installed_american.bytecode.out
+    (run %{exe:installed_american.bc})))))
 
 ; Native/bytecode and three-platform exact-word replay of public American
 ; outcomes. Accuracy is owned by the frozen reference campaigns, not this record.
