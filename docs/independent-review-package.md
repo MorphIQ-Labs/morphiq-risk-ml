@@ -12,7 +12,29 @@ its compatibility with that baseline, canonical generated qualification and
 platform artifacts. This owner approval is retained without substituting it
 for the independent reviewer deliverables below.
 
-## Current candidate handoff (2026-10-04, after #102)
+## American/Bermudan capability handoff (#120)
+
+The [American qualification dossier](american-qualification.md) identifies
+implementation `4959ab4d1dff3c00f22a39bc5e0b92f1de2f6efc`, its complete
+frozen-corpus replay, adversarial coverage and retained unresolved rows. It
+also gives the per-output assurance matrix and compatibility notes. Review
+priorities:
+
+- The general-stopping PDE estimates, which are empirical refinement, not
+  error bounds.
+- The exact-reduction certificate domain and its applicability proofs
+  ([certification](american-certification.md)).
+- Cash-dividend event ordering and liquidator jumps.
+- Piecewise coefficient alignment.
+- Greek regime refusals, the estimated inverse's monotonicity guards, and
+  the new C policy/residual stubs.
+- Planner date rolling, ownership and cancellation.
+
+No reviewer has been appointed or contacted for this scope. The dossier
+supplies engineering evidence only and does not extend any earlier owner
+approval.
+
+## Current European candidate handoff (2026-10-04, after #102)
 
 The [integrated candidate dossier](candidate-fast-optimized.md) pins
 `f703546ea736d456f64e74be6ef9d2da2c10ef88`, incorporating shared certified
@@ -47,7 +69,7 @@ IV or portfolio adapter; its correlation/covariance, discount scaling, exact
 boundaries and caller-selected currency limits need their own review.
 
 The shared enclosure storage change preserves the ordered arithmetic, with a
-[capacity and read/write argument](runtime-enclosures.md#allocation-preserving-arithmetic-order).
+[capacity and read/write argument](runtime-enclosures.md#scalar-fusion-and-quotient-local-scratch).
 Review that argument and mutable-scratch lifetime across both configurations
 and all consumers. Native/bytecode replay, finite corpus agreement and observed
 allocation reductions do not replace independent review of this delta.

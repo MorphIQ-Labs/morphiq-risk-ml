@@ -650,3 +650,495 @@
  (alias runtest)
  (action
   (diff public_fast_preparation.expected public_fast_preparation.out)))
+
+(rule
+ (deps forge_american_admitted.ml ../../lib/morphiq_risk.cma)
+ (targets forge_american_admitted.out)
+ (action
+  (with-stderr-to
+   forge_american_admitted.out
+   (with-accepted-exit-codes
+    2
+    (run
+     %{ocamlc}
+     -color
+     never
+     -I
+     ../../lib/.morphiq_risk.objs/byte
+     -c
+     -o
+     forge_american_admitted.cmo
+     forge_american_admitted.ml)))))
+
+(rule
+ (alias runtest)
+ (action
+  (diff forge_american_admitted.expected forge_american_admitted.out)))
+
+(rule
+ (deps forge_american_estimate.ml ../../lib/morphiq_risk.cma)
+ (targets forge_american_estimate.out)
+ (action
+  (with-stderr-to
+   forge_american_estimate.out
+   (with-accepted-exit-codes
+    2
+    (run
+     %{ocamlc}
+     -color
+     never
+     -I
+     ../../lib/.morphiq_risk.objs/byte
+     -c
+     -o
+     forge_american_estimate.cmo
+     forge_american_estimate.ml)))))
+
+(rule
+ (alias runtest)
+ (action
+  (diff forge_american_estimate.expected forge_american_estimate.out)))
+
+(rule
+ (deps american_into_certificate.ml ../../lib/morphiq_risk.cma)
+ (targets american_into_certificate.out)
+ (action
+  (with-stderr-to
+   american_into_certificate.out
+   (with-accepted-exit-codes
+    2
+    (run
+     %{ocamlc}
+     -color
+     never
+     -I
+     ../../lib/.morphiq_risk.objs/byte
+     -c
+     -o
+     american_into_certificate.cmo
+     american_into_certificate.ml)))))
+
+(rule
+ (alias runtest)
+ (action
+  (diff american_into_certificate.expected american_into_certificate.out)))
+
+(rule
+ (deps normal_into_american.ml ../../lib/morphiq_risk.cma)
+ (targets normal_into_american.out)
+ (action
+  (with-stderr-to
+   normal_into_american.out
+   (with-accepted-exit-codes
+    2
+    (run
+     %{ocamlc}
+     -color
+     never
+     -I
+     ../../lib/.morphiq_risk.objs/byte
+     -c
+     -o
+     normal_into_american.cmo
+     normal_into_american.ml)))))
+
+(rule
+ (alias runtest)
+ (action
+  (diff normal_into_american.expected normal_into_american.out)))
+
+(rule
+ (deps piecewise_rate_as_yield.ml ../../lib/morphiq_risk.cma)
+ (targets piecewise_rate_as_yield.out)
+ (action
+  (with-stderr-to
+   piecewise_rate_as_yield.out
+   (with-accepted-exit-codes
+    2
+    (run
+     %{ocamlc}
+     -color
+     never
+     -I
+     ../../lib/.morphiq_risk.objs/byte
+     -c
+     -o
+     piecewise_rate_as_yield.cmo
+     piecewise_rate_as_yield.ml)))))
+
+(rule
+ (alias runtest)
+ (action
+  (diff piecewise_rate_as_yield.expected piecewise_rate_as_yield.out)))
+
+(rule
+ (deps piecewise_normal_volatility.ml ../../lib/morphiq_risk.cma)
+ (targets piecewise_normal_volatility.out)
+ (action
+  (with-stderr-to
+   piecewise_normal_volatility.out
+   (with-accepted-exit-codes
+    2
+    (run
+     %{ocamlc}
+     -color
+     never
+     -I
+     ../../lib/.morphiq_risk.objs/byte
+     -c
+     -o
+     piecewise_normal_volatility.cmo
+     piecewise_normal_volatility.ml)))))
+
+(rule
+ (alias runtest)
+ (action
+  (diff piecewise_normal_volatility.expected piecewise_normal_volatility.out)))
+
+(rule
+ (deps piecewise_as_constant.ml ../../lib/morphiq_risk.cma)
+ (targets piecewise_as_constant.out)
+ (action
+  (with-stderr-to
+   piecewise_as_constant.out
+   (with-accepted-exit-codes
+    2
+    (run
+     %{ocamlc}
+     -color
+     never
+     -I
+     ../../lib/.morphiq_risk.objs/byte
+     -c
+     -o
+     piecewise_as_constant.cmo
+     piecewise_as_constant.ml)))))
+
+(rule
+ (alias runtest)
+ (action
+  (diff piecewise_as_constant.expected piecewise_as_constant.out)))
+
+(rule
+ (deps forge_american_greek.ml ../../lib/morphiq_risk.cma)
+ (targets forge_american_greek.out)
+ (action
+  (with-stderr-to
+   forge_american_greek.out
+   (with-accepted-exit-codes
+    2
+    (run
+     %{ocamlc}
+     -color
+     never
+     -I
+     ../../lib/.morphiq_risk.objs/byte
+     -c
+     -o
+     forge_american_greek.cmo
+     forge_american_greek.ml)))))
+
+(rule
+ (alias runtest)
+ (action
+  (diff forge_american_greek.expected forge_american_greek.out)))
+
+(rule
+ (deps american_greek_into_certificate.ml ../../lib/morphiq_risk.cma)
+ (targets american_greek_into_certificate.out)
+ (action
+  (with-stderr-to
+   american_greek_into_certificate.out
+   (with-accepted-exit-codes
+    2
+    (run
+     %{ocamlc}
+     -color
+     never
+     -I
+     ../../lib/.morphiq_risk.objs/byte
+     -c
+     -o
+     american_greek_into_certificate.cmo
+     american_greek_into_certificate.ml)))))
+
+(rule
+ (alias runtest)
+ (action
+  (diff
+   american_greek_into_certificate.expected
+   american_greek_into_certificate.out)))
+
+(rule
+ (deps forge_american_certificate.ml ../../lib/morphiq_risk.cma)
+ (targets forge_american_certificate.out)
+ (action
+  (with-stderr-to
+   forge_american_certificate.out
+   (with-accepted-exit-codes
+    2
+    (run
+     %{ocamlc}
+     -color
+     never
+     -I
+     ../../lib/.morphiq_risk.objs/byte
+     -c
+     -o
+     forge_american_certificate.cmo
+     forge_american_certificate.ml)))))
+
+(rule
+ (alias runtest)
+ (action
+  (diff forge_american_certificate.expected forge_american_certificate.out)))
+
+(rule
+ (deps forge_american_accuracy.ml ../../lib/morphiq_risk.cma)
+ (targets forge_american_accuracy.out)
+ (action
+  (with-stderr-to
+   forge_american_accuracy.out
+   (with-accepted-exit-codes
+    2
+    (run
+     %{ocamlc}
+     -color
+     never
+     -I
+     ../../lib/.morphiq_risk.objs/byte
+     -c
+     -o
+     forge_american_accuracy.cmo
+     forge_american_accuracy.ml)))))
+
+(rule
+ (alias runtest)
+ (action
+  (diff forge_american_accuracy.expected forge_american_accuracy.out)))
+
+(rule
+ (deps american_estimate_certificate.ml ../../lib/morphiq_risk.cma)
+ (targets american_estimate_certificate.out)
+ (action
+  (with-stderr-to
+   american_estimate_certificate.out
+   (with-accepted-exit-codes
+    2
+    (run
+     %{ocamlc}
+     -color
+     never
+     -I
+     ../../lib/.morphiq_risk.objs/byte
+     -c
+     -o
+     american_estimate_certificate.cmo
+     american_estimate_certificate.ml)))))
+
+(rule
+ (alias runtest)
+ (action
+  (diff
+   american_estimate_certificate.expected
+   american_estimate_certificate.out)))
+
+(rule
+ (deps american_piecewise_certificate.ml ../../lib/morphiq_risk.cma)
+ (targets american_piecewise_certificate.out)
+ (action
+  (with-stderr-to
+   american_piecewise_certificate.out
+   (with-accepted-exit-codes
+    2
+    (run
+     %{ocamlc}
+     -color
+     never
+     -I
+     ../../lib/.morphiq_risk.objs/byte
+     -c
+     -o
+     american_piecewise_certificate.cmo
+     american_piecewise_certificate.ml)))))
+
+(rule
+ (alias runtest)
+ (action
+  (diff
+   american_piecewise_certificate.expected
+   american_piecewise_certificate.out)))
+
+(rule
+ (deps forge_american_quote.ml ../../lib/morphiq_risk.cma)
+ (targets forge_american_quote.out)
+ (action
+  (with-stderr-to
+   forge_american_quote.out
+   (with-accepted-exit-codes
+    2
+    (run
+     %{ocamlc}
+     -color
+     never
+     -I
+     ../../lib/.morphiq_risk.objs/byte
+     -c
+     -o
+     forge_american_quote.cmo
+     forge_american_quote.ml)))))
+
+(rule
+ (alias runtest)
+ (action
+  (diff forge_american_quote.expected forge_american_quote.out)))
+
+(rule
+ (deps forge_american_inverse.ml ../../lib/morphiq_risk.cma)
+ (targets forge_american_inverse.out)
+ (action
+  (with-stderr-to
+   forge_american_inverse.out
+   (with-accepted-exit-codes
+    2
+    (run
+     %{ocamlc}
+     -color
+     never
+     -I
+     ../../lib/.morphiq_risk.objs/byte
+     -c
+     -o
+     forge_american_inverse.cmo
+     forge_american_inverse.ml)))))
+
+(rule
+ (alias runtest)
+ (action
+  (diff forge_american_inverse.expected forge_american_inverse.out)))
+
+(rule
+ (deps american_inverse_is_not_root.ml ../../lib/morphiq_risk.cma)
+ (targets american_inverse_is_not_root.out)
+ (action
+  (with-stderr-to
+   american_inverse_is_not_root.out
+   (with-accepted-exit-codes
+    2
+    (run
+     %{ocamlc}
+     -color
+     never
+     -I
+     ../../lib/.morphiq_risk.objs/byte
+     -c
+     -o
+     american_inverse_is_not_root.cmo
+     american_inverse_is_not_root.ml)))))
+
+(rule
+ (alias runtest)
+ (action
+  (diff
+   american_inverse_is_not_root.expected
+   american_inverse_is_not_root.out)))
+
+(rule
+ (deps american_piecewise_inverse.ml ../../lib/morphiq_risk.cma)
+ (targets american_piecewise_inverse.out)
+ (action
+  (with-stderr-to
+   american_piecewise_inverse.out
+   (with-accepted-exit-codes
+    2
+    (run
+     %{ocamlc}
+     -color
+     never
+     -I
+     ../../lib/.morphiq_risk.objs/byte
+     -c
+     -o
+     american_piecewise_inverse.cmo
+     american_piecewise_inverse.ml)))))
+
+(rule
+ (alias runtest)
+ (action
+  (diff american_piecewise_inverse.expected american_piecewise_inverse.out)))
+
+(rule
+ (deps american_batch_piecewise_iv.ml ../../lib/morphiq_risk.cma)
+ (targets american_batch_piecewise_iv.out)
+ (action
+  (with-stderr-to
+   american_batch_piecewise_iv.out
+   (with-accepted-exit-codes
+    2
+    (run
+     %{ocamlc}
+     -color
+     never
+     -I
+     ../../lib/.morphiq_risk.objs/byte
+     -c
+     -o
+     american_batch_piecewise_iv.cmo
+     american_batch_piecewise_iv.ml)))))
+
+(rule
+ (alias runtest)
+ (action
+  (diff american_batch_piecewise_iv.expected american_batch_piecewise_iv.out)))
+
+(rule
+ (deps american_plan_estimate_certificate.ml ../../lib/morphiq_risk.cma)
+ (targets american_plan_estimate_certificate.out)
+ (action
+  (with-stderr-to
+   american_plan_estimate_certificate.out
+   (with-accepted-exit-codes
+    2
+    (run
+     %{ocamlc}
+     -color
+     never
+     -I
+     ../../lib/.morphiq_risk.objs/byte
+     -c
+     -o
+     american_plan_estimate_certificate.cmo
+     american_plan_estimate_certificate.ml)))))
+
+(rule
+ (alias runtest)
+ (action
+  (diff
+   american_plan_estimate_certificate.expected
+   american_plan_estimate_certificate.out)))
+
+(rule
+ (deps american_configuration_private.ml ../../lib/morphiq_risk.cma)
+ (targets american_configuration_private.out)
+ (action
+  (with-stderr-to
+   american_configuration_private.out
+   (with-accepted-exit-codes
+    2
+    (run
+     %{ocamlc}
+     -color
+     never
+     -I
+     ../../lib/.morphiq_risk.objs/byte
+     -c
+     -o
+     american_configuration_private.cmo
+     american_configuration_private.ml)))))
+
+(rule
+ (alias runtest)
+ (action
+  (diff
+   american_configuration_private.expected
+   american_configuration_private.out)))

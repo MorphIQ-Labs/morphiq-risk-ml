@@ -38,6 +38,687 @@ type mutant = {
 let catalog =
   [
     {
+      id = "american-compiled-today-cash";
+      file = "lib/planner.ml";
+      snippet = "List.filter (fun (x : dividend) -> x.day >= day)";
+      replacement = "List.filter (fun (x : dividend) -> x.day > day)";
+      killer = "american_compiled";
+      mechanism = "retain current cash event and its valuation side";
+    };
+    {
+      id = "american-compiled-today-right";
+      file = "lib/planner.ml";
+      snippet = "List.filter (fun x -> compare_instant x now >= 0)";
+      replacement = "List.filter (fun x -> compare_instant x now > 0)";
+      killer = "american_compiled";
+      mechanism = "retain exercise at the current instant";
+    };
+    {
+      id = "american-compiled-knot";
+      file = "lib/planner.ml";
+      snippet = "if d <= day then initial := x";
+      replacement = "if d < day then initial := x";
+      killer = "american_compiled";
+      mechanism = "right-continuous coefficients activate at the knot";
+    };
+    {
+      id = "american-compiled-identity";
+      file = "lib/american_batch.ml";
+      snippet = "C.float b cfg.tolerance;";
+      replacement = "C.float b 0.;";
+      killer = "american_compiled";
+      mechanism = "numerical tolerance participates in identity";
+    };
+    {
+      id = "american-compiled-workspace";
+      file = "lib/planner.ml";
+      snippet = "B.output_workspace o <= limits.max_solver_workspace_bytes";
+      replacement = "B.output_workspace o <= max_int";
+      killer = "american_compiled";
+      mechanism = "enforce caller PDE workspace policy";
+    };
+    {
+      id = "american-compiled-buffer";
+      file = "lib/planner.ml";
+      snippet =
+        "(buffered_results <= limits.max_buffered_results)\n\
+        \        \"in-flight output limit exceeded\"";
+      replacement =
+        "(buffered_results <= max_int)\n\
+        \        \"in-flight output limit exceeded\"";
+      killer = "american_compiled";
+      mechanism = "bound all in-flight result slots";
+    };
+    {
+      id = "american-compiled-cancel";
+      file = "lib/american_batch.ml";
+      snippet = "A.price ~cancel ~premium:p.premium";
+      replacement = "A.price ~cancel:(fun () -> false) ~premium:p.premium";
+      killer = "american_compiled";
+      mechanism = "forward cancellation into the scalar solve";
+    };
+    {
+      id = "american-compiled-prefix";
+      file = "lib/planner.ml";
+      snippet = "emit_to sink (Row row);\n      incr committed;";
+      replacement = "incr committed;\n      emit_to sink (Row row);";
+      killer = "american_compiled";
+      mechanism = "count only sink-accepted rows";
+    };
+    {
+      id = "american-compiled-cash-copy";
+      file = "lib/planner.ml";
+      snippet = "cash = Option.map Array.copy p.cash;";
+      replacement = "cash = p.cash;";
+      killer = "american_compiled";
+      mechanism = "snapshot caller-owned cash arrays";
+    };
+    {
+      id = "american-policy-fma";
+      file = "lib/american_policy_stubs.c";
+      snippet =
+        "fma(Double_field(hi, i), Double_field(v, i + 1), -Double_field(rhs, \
+         i))";
+      replacement =
+        "(Double_field(hi, i) * Double_field(v, i + 1) - Double_field(rhs, i))";
+      killer = "american_policy";
+      mechanism = "preserve the explicit fused policy residual";
+    };
+    {
+      id = "american-policy-product";
+      file = "lib/american_policy_stubs.c";
+      snippet = "Double_field(d, i) - mult * prev_hi";
+      replacement = "fma(-mult, prev_hi, Double_field(d, i))";
+      killer = "american_policy";
+      mechanism = "preserve separately rounded elimination product";
+    };
+    {
+      id = "american-policy-mask";
+      file = "lib/american_policy_stubs.c";
+      snippet =
+        "Bool_val(Field(mask, i)) ? 0. : Double_field(lo, i) / Double_field(d, \
+         i - 1)";
+      replacement = "Double_field(lo, i) / Double_field(d, i - 1)";
+      killer = "american_policy";
+      mechanism = "identity rows have zero lower coefficient";
+    };
+    {
+      id = "american-policy-upper";
+      file = "lib/american_policy_stubs.c";
+      snippet = "Bool_val(Field(mask, i - 1)) ? 0. : Double_field(hi, i - 1)";
+      replacement = "Double_field(hi, i - 1)";
+      killer = "american_policy";
+      mechanism = "previous identity row has zero upper coefficient";
+    };
+    {
+      id = "american-policy-pivot";
+      file = "lib/american_policy_stubs.c";
+      snippet = "if (Double_field(d, i - 1) <= 0.)";
+      replacement = "if (0)";
+      killer = "american_policy";
+      mechanism = "reject nonpositive forward pivot before division";
+    };
+    {
+      id = "american-policy-back-pivot";
+      file = "lib/american_policy_stubs.c";
+      snippet = "if (Double_field(d, i) <= 0.)";
+      replacement = "if (0)";
+      killer = "american_policy";
+      mechanism = "reject nonpositive backward pivot before division";
+    };
+    {
+      id = "american-policy-finite";
+      file = "lib/american_policy_stubs.c";
+      snippet = "if (!isfinite(solved_rhs))";
+      replacement = "if (0)";
+      killer = "american_policy";
+      mechanism = "retain first nonfinite RHS failure";
+    };
+    {
+      id = "american-policy-visit";
+      file = "lib/american_policy_stubs.c";
+      snippet = "Field(state, 4) = Val_long(visited);";
+      replacement = "Field(state, 4) = Val_long(visited - (status != 0));";
+      killer = "american_policy";
+      mechanism = "include the failing row in logical work";
+    };
+    {
+      id = "american-policy-alias";
+      file = "lib/american_policy_stubs.c";
+      snippet = "if (Field(bands, k) == Field(bands, j)) invalid();";
+      replacement = "if (0) invalid();";
+      killer = "american_policy";
+      mechanism = "reject writable band aliases";
+    };
+    {
+      id = "american-policy-budget";
+      file = "lib/early_exercise.ml";
+      snippet =
+        "let visited = American_policy.visited policy_state in\n\
+        \        c.visits <- c.visits + visited - 1;";
+      replacement =
+        "let visited = American_policy.visited policy_state in\n\
+        \        c.visits <- c.cfg.limits.max_row_visits + visited;";
+      killer = "american_pricing";
+      mechanism = "preserve logical visits and cancellation ordering";
+    };
+    {
+      id = "terminal-cash-window";
+      file = "lib/early_exercise.ml";
+      snippet = "&& p.opens_at = p.time_to_expiry ->";
+      replacement = "&& true ->";
+      killer = "terminal_cash";
+      mechanism = "earlier exercise cannot become terminal-only";
+    };
+    {
+      id = "terminal-cash-date";
+      file = "lib/early_exercise.ml";
+      snippet = "when p.time_to_expiry > 0. && time = p.time_to_expiry";
+      replacement = "when p.time_to_expiry > 0. && true";
+      killer = "terminal_cash";
+      mechanism = "earlier cash cannot be collapsed into terminal strike";
+    };
+    {
+      id = "terminal-cash-side";
+      file = "lib/early_exercise.ml";
+      snippet = "| Side.Call, Some spec, [ (time, amount) ]";
+      replacement = "| _, Some spec, [ (time, amount) ]";
+      killer = "terminal_cash";
+      mechanism = "cash puts have a different payoff";
+    };
+    {
+      id = "terminal-cash-phase";
+      file = "lib/early_exercise.ml";
+      snippet = "if spec.opening_side = Before_cash then exact p.strike";
+      replacement = "if spec.opening_side = After_cash then exact p.strike";
+      killer = "terminal_cash";
+      mechanism = "pre-cash exercise dominates the post-cash call";
+    };
+    {
+      id = "terminal-cash-lowword";
+      file = "lib/early_exercise.ml";
+      snippet = "~strike:strike.hi ~strike_low:strike.lo";
+      replacement = "~strike:strike.hi ~strike_low:0.";
+      killer = "terminal_cash";
+      mechanism = "retain the effective strike low word";
+    };
+    {
+      id = "terminal-cash-greek";
+      file = "lib/early_exercise.ml";
+      snippet = "~terminal_reductions:false";
+      replacement = "~terminal_reductions:true";
+      killer = "terminal_cash";
+      mechanism = "price reduction does not qualify spatial Greeks";
+    };
+    {
+      id = "terminal-cash-amount";
+      file = "lib/early_exercise.ml";
+      snippet = "else E.add (exact p.strike) amount)";
+      replacement = "else exact p.strike)";
+      killer = "terminal_cash";
+      mechanism = "after-cash payoff includes the joint payment";
+    };
+    {
+      id = "american-iv-progress";
+      file = "lib/early_exercise.ml";
+      snippet = "if phase = 2 then midpoint a b";
+      replacement = "if false && phase = 2 then midpoint a b";
+      killer = "american_iv";
+      mechanism =
+        "low-vega proposals need periodic bracket contraction within the price \
+         budget";
+    };
+    {
+      id = "american-iv-spacing";
+      file = "lib/early_exercise.ml";
+      snippet = "Float.min (cfg.width *. 0.25) ((hi -. lo) *. 0.25)";
+      replacement = "0.";
+      killer = "american_iv";
+      mechanism =
+        "near-endpoint interpolation must not oversolve one endpoint while \
+         exhausting the price budget";
+    };
+    {
+      id = "american-iv-quote";
+      file = "lib/early_exercise.ml";
+      snippet = "let quote x =\n      if Float.is_finite x && x >= 0. then Ok x";
+      replacement = "let quote x =\n      if Float.is_finite x then Ok x";
+      killer = "american_iv";
+      mechanism = "negative quotes cannot enter the private validated type";
+    };
+    {
+      id = "american-iv-uncertainty";
+      file = "lib/early_exercise.ml";
+      snippet =
+        "raise (B.Unresolved \"inverse price indicator\");\n      result";
+      replacement =
+        "raise (B.Unresolved \"inverse price indicator\");\n      0.";
+      killer = "american_iv";
+      mechanism = "price indicators must participate in every sign decision";
+    };
+    {
+      id = "american-iv-width";
+      file = "lib/early_exercise.ml";
+      snippet = "B.compare_float distance cfg.width";
+      replacement = "B.Zero";
+      killer = "american_iv";
+      mechanism = "entire accepted volatility width must meet the target";
+    };
+    {
+      id = "american-iv-budget";
+      file = "lib/early_exercise.ml";
+      snippet =
+        "if !evaluations >= cfg.max_evaluations then stop Evaluation_limit;";
+      replacement =
+        "if false && !evaluations >= cfg.max_evaluations then stop \
+         Evaluation_limit;";
+      killer = "american_iv";
+      mechanism = "maximum price calls includes attempted evaluations";
+    };
+    {
+      id = "american-iv-cash-put";
+      file = "lib/early_exercise.ml";
+      snippet =
+        "if side = Side.Put && Option.is_some cash then stop \
+         Unsupported_cash_put;";
+      replacement =
+        "if false && side = Side.Put && Option.is_some cash then stop \
+         Unsupported_cash_put;";
+      killer = "american_iv";
+      mechanism = "cash put monotonicity cannot be assumed";
+    };
+    {
+      id = "american-iv-volatility";
+      file = "lib/early_exercise.ml";
+      snippet =
+        "let replace_volatility admitted volatility =\n\
+        \      match admitted with\n\
+        \      | Admitted p -> Admitted { p with volatility }";
+      replacement =
+        "let replace_volatility admitted volatility =\n\
+        \      match admitted with\n\
+        \      | Admitted p -> Admitted p";
+      killer = "american_iv";
+      mechanism = "inverse varies the candidate rather than the admitted seed";
+    };
+    {
+      id = "american-iv-exercise";
+      file = "lib/early_exercise.ml";
+      snippet = "Bermudan ({ p with volatility }, cash, dates)\n\n    let solve";
+      replacement = "Admitted { p with volatility }\n\n    let solve";
+      killer = "american_iv";
+      mechanism = "finite exercise rights must survive volatility replacement";
+    };
+    {
+      id = "american-iv-opening-floor";
+      file = "lib/early_exercise.ml";
+      snippet = "if cash = None && p.opens_at = 0. then";
+      replacement = "if cash = None then";
+      killer = "american_iv";
+      mechanism = "delayed exercise does not have an immediate-payoff floor";
+    };
+    {
+      id = "american-iv-global-cap";
+      file = "lib/early_exercise.ml";
+      snippet = "B.mul (exact (max 0. (-.rate))) (exact p.time_to_expiry)";
+      replacement = "B.mul (exact (max 0. rate)) (exact p.time_to_expiry)";
+      killer = "american_iv";
+      mechanism = "negative rates and yields enlarge the true financial cap";
+    };
+    {
+      id = "american-iv-cancel";
+      file = "lib/early_exercise.ml";
+      snippet = "let checkpoint () = if cancel () then stop Cancelled in";
+      replacement =
+        "let checkpoint () = if false && cancel () then stop Cancelled in";
+      killer = "american_iv";
+      mechanism = "cancellation before evaluation is observable";
+    };
+    {
+      id = "american-certified-cash";
+      file = "lib/early_exercise.ml";
+      snippet = "Error (Unsupported_capability Cash_specification)";
+      replacement = "Ok Terminal_only";
+      killer = "american_certification";
+      mechanism = "cash semantics cannot be discarded by certification";
+    };
+    {
+      id = "american-certified-window";
+      file = "lib/early_exercise.ml";
+      snippet = "p.opens_at = p.time_to_expiry then Ok Terminal_only";
+      replacement = "p.opens_at <= p.time_to_expiry then Ok Terminal_only";
+      killer = "american_certification";
+      mechanism = "only terminal-only rights reduce arbitrary puts to Europe";
+    };
+    {
+      id = "american-certified-side";
+      file = "lib/early_exercise.ml";
+      snippet =
+        "else if side = Side.Call && p.dividend_yield = 0. && p.rate >= 0. then\n\
+        \            Ok No_early_exercise_call";
+      replacement =
+        "else if p.dividend_yield = 0. && p.rate >= 0. then\n\
+        \            Ok No_early_exercise_call";
+      killer = "american_certification";
+      mechanism = "no-early-exercise theorem is for calls";
+    };
+    {
+      id = "american-certified-rate";
+      file = "lib/early_exercise.ml";
+      snippet =
+        "else if side = Side.Call && p.dividend_yield = 0. && p.rate >= 0. then\n\
+        \            Ok No_early_exercise_call";
+      replacement =
+        "else if side = Side.Call && p.dividend_yield = 0. && true then\n\
+        \            Ok No_early_exercise_call";
+      killer = "american_certification";
+      mechanism = "no-early-exercise call proof requires nonnegative rate";
+    };
+    {
+      id = "american-certified-yield";
+      file = "lib/early_exercise.ml";
+      snippet =
+        "else if side = Side.Call && p.dividend_yield = 0. && p.rate >= 0. then\n\
+        \            Ok No_early_exercise_call";
+      replacement =
+        "else if side = Side.Call && p.rate >= 0. then\n\
+        \            Ok No_early_exercise_call";
+      killer = "american_certification";
+      mechanism = "no-early-exercise call proof retains zero yield";
+    };
+    {
+      id = "american-certified-bound";
+      file = "lib/early_exercise.ml";
+      snippet = "else Ok { value; absolute_error; reduction }";
+      replacement = "else Ok { value; absolute_error = 0.; reduction }";
+      killer = "american_certification";
+      mechanism = "certificate retains outward arithmetic radius";
+    };
+    {
+      id = "american-certified-limit";
+      file = "lib/early_exercise.ml";
+      snippet =
+        "else if absolute_error > max_error then Error Accuracy_exceeded";
+      replacement =
+        "else if false && absolute_error > max_error then Error \
+         Accuracy_exceeded";
+      killer = "american_certification";
+      mechanism = "boundary certificate enforces the caller error limit";
+    };
+    {
+      id = "american-certified-accuracy";
+      file = "lib/early_exercise.ml";
+      snippet =
+        "let absolute_error_limit x =\n\
+        \      if Float.is_finite x && x >= 0. then Ok x";
+      replacement =
+        "let absolute_error_limit x =\n      if Float.is_finite x then Ok x";
+      killer = "american_certification";
+      mechanism = "validated accuracy type rejects negative limits";
+    };
+    {
+      id = "american-residual-fma";
+      file = "lib/american_residual_stubs.c";
+      snippet =
+        "fma(Double_field(hi, i), Double_field(v, i + 1), -Double_field(rhs, \
+         i))";
+      replacement =
+        "(Double_field(hi, i) * Double_field(v, i + 1) - Double_field(rhs, i))";
+      killer = "american_residual";
+      mechanism = "residual retains explicit fused multiplication and addition";
+    };
+    {
+      id = "american-residual-screen";
+      file = "lib/american_residual_stubs.c";
+      snippet = "0x1p-48 * magnitude";
+      replacement = "0x1p-49 * magnitude";
+      killer = "american_residual";
+      mechanism = "residual retains the derived roundoff screen";
+    };
+    {
+      id = "american-greek-boundary-inputs";
+      file = "lib/early_exercise.ml";
+      snippet = "if same_boundary_inputs then boundary_reuse";
+      replacement = "if true then boundary_reuse";
+      killer = "american_greek_reuse";
+      mechanism = "rate shifts cannot reuse volatility-shift boundary values";
+    };
+    {
+      id = "american-greek-boundary-error";
+      file = "lib/early_exercise.ml";
+      snippet = "| Some errors -> accept_boundary c value errors.(i)";
+      replacement = "| Some _ -> value";
+      killer = "american_greek_reuse";
+      mechanism =
+        "each solve must retain cached boundary arithmetic uncertainty";
+    };
+    {
+      id = "american-greek-gamma";
+      file = "lib/early_exercise.ml";
+      snippet = "E.div (E.mul_float (E.sub r l) 2.) span";
+      replacement = "E.div (E.mul_float (E.sub r l) 1.) span";
+      killer = "american_greeks";
+      mechanism = "nonuniform second derivative has its factor two";
+    };
+    {
+      id = "american-greek-theta";
+      file = "lib/early_exercise.ml";
+      snippet = "                365.\n          in\n          let a = x.(i)";
+      replacement =
+        "                (-.365.)\n          in\n          let a = x.(i)";
+      killer = "american_greeks";
+      mechanism = "theta is forward calendar passage with fixed future events";
+    };
+    {
+      id = "american-greek-parallel";
+      file = "lib/early_exercise.ml";
+      snippet = "segments = Array.map (fun (t, v) -> (t, shift v)) c.segments;";
+      replacement = "segments = c.segments;";
+      killer = "american_greeks";
+      mechanism = "parallel risk shifts every coefficient level";
+    };
+    {
+      id = "american-greek-cash-kink";
+      file = "lib/early_exercise.ml";
+      snippet = "| Some cash -> cash.valuation_side = Before_cash";
+      replacement = "| Some _ -> false";
+      killer = "american_greeks";
+      mechanism =
+        "valuation liquidation kinks cannot be ordinary spot derivatives";
+    };
+    {
+      id = "american-greek-one-sided";
+      file = "lib/early_exercise.ml";
+      snippet = "sample_stencil = abs_float slope_difference;";
+      replacement = "sample_stencil = 0.;";
+      killer = "american_greeks";
+      mechanism =
+        "central convergence alone does not establish a derivative at a kink";
+    };
+    {
+      id = "piecewise-average-profile";
+      file = "lib/early_exercise.ml";
+      snippet =
+        "let curve_level curve t = snd curve.segments.(curve_index curve t)";
+      replacement =
+        "let curve_level curve _ = let sum = ref 0. in Array.iteri (fun i \
+         (t,v) -> let stop = if i + 1 < Array.length curve.segments then fst \
+         curve.segments.(i+1) else curve.horizon in sum := !sum +. v *. (stop \
+         -. t)) curve.segments; !sum /. curve.horizon";
+      killer = "american_piecewise";
+      mechanism = "time ordering of coefficients affects early exercise";
+    };
+    {
+      id = "piecewise-left-knot";
+      file = "lib/early_exercise.ml";
+      snippet = "if fst curve.segments.(m) <= t then lo := m else hi := m";
+      replacement = "if fst curve.segments.(m) < t then lo := m else hi := m";
+      killer = "american_piecewise";
+      mechanism = "rollback uses the right coefficient at each slab start";
+    };
+    {
+      id = "piecewise-future-optimum";
+      file = "lib/early_exercise.ml";
+      snippet = "Array.iter (fun (t, _) -> add t) curve.segments";
+      replacement = "()";
+      killer = "american_piecewise";
+      mechanism = "interior rate knots can maximize the future discount factor";
+    };
+    {
+      id = "piecewise-slab-matrix";
+      file = "lib/early_exercise.ml";
+      snippet = "let assemble = j = 1 in";
+      replacement = "let assemble = j = 1 && diag.(1) = 0. in";
+      killer = "american_piecewise";
+      mechanism =
+        "original matrix bands must be rebuilt for every constant slab";
+    };
+    {
+      id = "piecewise-cache-key";
+      file = "lib/early_exercise.ml";
+      snippet = "List.assoc_opt (key p) (snd !stencils)";
+      replacement = "Option.map snd (List.nth_opt (snd !stencils) 0)";
+      killer = "american_piecewise";
+      mechanism = "reused stencils retain every coefficient dependency";
+    };
+    {
+      id = "piecewise-cache-ownership";
+      file = "lib/early_exercise.ml";
+      snippet = "Array.copy left, Array.copy right, switched";
+      replacement = "left, right, switched";
+      killer = "american_piecewise";
+      mechanism = "stored stencils cannot alias mutable working bands";
+    };
+    {
+      id = "piecewise-upper-boundary-key";
+      file = "lib/early_exercise.ml";
+      snippet = "Option.map Int64.bits_of_float top";
+      replacement = "Option.map (fun _ -> Int64.zero) top";
+      killer = "american_piecewise";
+      mechanism = "call upper boundaries depend on the stock-grid endpoint";
+    };
+    {
+      id = "piecewise-stencil-key";
+      file = "lib/early_exercise.ml";
+      snippet = "if key p <> !current_key then (";
+      replacement = "if false then (";
+      killer = "american_piecewise";
+      mechanism = "operator preparation changes with coefficients";
+    };
+    {
+      id = "enclosure-scalar-radius";
+      file = "lib/enclosure.ml";
+      snippet =
+        "let input = (centre_magnitude a *^ 0.0) +^ (abs b *^ a.error) in";
+      replacement = "let input = 0.0 in";
+      killer = "enclosure_scalar";
+      mechanism = "scalar multiplication transports the input enclosure radius";
+    };
+    {
+      id = "enclosure-scratch-length";
+      file = "lib/enclosure.ml";
+      snippet = "pack_array terms (na + 2) (a.error +^ 0.0)";
+      replacement =
+        "pack_array terms (if a.hi > 2.0 then Float.Array.length terms else na \
+         + 2) (a.error +^ 0.0)";
+      killer = "enclosure_scalar";
+      mechanism = "packing must not consume stale scalar-quotient scratch slots";
+    };
+    {
+      id = "bermudan-finite-deterministic";
+      file = "lib/early_exercise.ml";
+      snippet = "if regular || before then add t;";
+      replacement = "if before then add t;";
+      killer = "bermudan";
+      mechanism = "deterministic stopping uses every listed date";
+    };
+    {
+      id = "bermudan-valuation-projection";
+      file = "lib/early_exercise.ml";
+      snippet = "if before || regular then project ();";
+      replacement = "if before then project ();";
+      killer = "bermudan";
+      mechanism = "a listed valuation right enforces its immediate payoff";
+    };
+    {
+      id = "bermudan-boundary-slab-key";
+      file = "lib/early_exercise.ml";
+      snippet =
+        "Int64.bits_of_float earlier,\n\
+        \          Int64.bits_of_float later,\n\
+        \          Option.map Int64.bits_of_float next_exercise,";
+      replacement = "Int64.zero, Int64.zero, None,";
+      killer = "bermudan";
+      mechanism = "boundary reuse must retain the original slab and next right";
+    };
+    {
+      id = "bermudan-next-right-boundary";
+      file = "lib/early_exercise.ml";
+      snippet = "| Some date -> E.sub (exact date) t_e";
+      replacement = "| Some _ -> exact 0.";
+      killer = "bermudan";
+      mechanism = "absorbing puts discount to the next permitted exercise date";
+    };
+    {
+      id = "american-spatial-grid-key";
+      file = "lib/early_exercise.ml";
+      snippet = "when l = level && d = domain -> prepared";
+      replacement = "when l = level -> prepared";
+      killer = "american_pricing";
+      mechanism = "spatial preparation cannot cross a changed domain grid";
+    };
+    {
+      id = "american-prepared-stencil";
+      file = "lib/early_exercise.ml";
+      snippet = "(left, right, g, previous_key = key p, switched)";
+      replacement = "(right, left, g, previous_key = key p, switched)";
+      killer = "american_pricing";
+      mechanism = "both boundary solves use the same correctly oriented stencil";
+    };
+    {
+      id = "american-cash-opening-side";
+      file = "lib/early_exercise.ml";
+      snippet = "rank side >= rank cash.opening_side";
+      replacement = "true";
+      killer = "american_cash";
+      mechanism =
+        "opening after a dividend excludes exercise before that dividend";
+    };
+    {
+      id = "american-cash-liquidator";
+      file = "lib/early_exercise.ml";
+      snippet = "positive_part (E.sub (exact mapping_grid.(i)) amount)";
+      replacement = "exact mapping_grid.(i)";
+      killer = "american_cash";
+      mechanism =
+        "cash mapping reduces stock and preserves the absorbing zero state";
+    };
+    {
+      id = "american-cash-refinement";
+      file = "lib/early_exercise.ml";
+      snippet = "Option.fold ~none:true ~some:small ec";
+      replacement = "true";
+      killer = "american_cash";
+      mechanism = "cash mapping must independently demonstrate refinement";
+    };
+    {
+      id = "american-stationary-stopping";
+      file = "lib/early_exercise.ml";
+      snippet = "| E.Positive, E.Negative -> add root";
+      replacement = "| E.Positive, E.Negative -> ()";
+      killer = "american_pricing";
+      mechanism =
+        "deterministic stopping includes admissible interior stationary points";
+    };
+    {
+      id = "american-delayed-opening";
+      file = "lib/early_exercise.ml";
+      snippet = "slab 0. p.opens_at false";
+      replacement = "slab 0. p.opens_at true";
+      killer = "american_pricing";
+      mechanism = "the obstacle is absent before the exercise window opens";
+    };
+    {
       id = "native-planner-chunk-offset";
       file = "lib/planner.ml";
       snippet = "first = work.first + !offset";
@@ -511,6 +1192,20 @@ let catalog =
       mechanism =
         "an inconclusive first certificate must retain full-evaluator \
          availability";
+    };
+    {
+      id = "enclosure-exponential-prefix";
+      file = "lib/enclosure.ml";
+      snippet =
+        "pack_array terms (na + nb) (a.error +^ b.error)\n\n\
+        \  let[@inline always] add";
+      replacement =
+        "pack_array terms (Float.Array.length terms) (a.error +^ b.error)\n\n\
+        \  let[@inline always] add";
+      killer = "enclosure_exponential";
+      mechanism =
+        "exponential scratch packing must exclude stale terms beyond the used \
+         prefix";
     };
     {
       id = "enclosure-series-tail";
@@ -1099,6 +1794,8 @@ let replace needle by hay =
    Missing mappings or fixtures fail before any mutant is scored. Native
    executables avoid an ambient bytecode DLL search-path dependency. *)
 let guard_arguments = function
+  | "american_iv" -> [ [ "american_iv" ] ]
+  | "american_certification" -> [ [ "american_certification" ] ]
   | "exchange_reference" -> [ [ "exchange_reference" ] ]
   | "oracle_price" -> [ [ "european" ]; [ "displaced" ] ]
   | "native_bachelier_reference" -> [ [ "european"; "displaced" ] ]
@@ -1111,11 +1808,15 @@ let guard_arguments = function
   | "boundary_greeks" -> [ [ "boundary_greeks" ] ]
   | "production_reference" -> [ [ "greek_bits"; "model_enclosures" ] ]
   | "production_greek_reference" -> [ [ "greek_bits" ] ]
-  | "fast_planner" | "fast_batch" | "enclosure_sum" | "shared_greeks"
-  | "production_boundary" | "production_multi" | "planner_contract"
-  | "prepared_division" | "carry_cancellation" | "greek_cancellation"
-  | "rho_midpoint" ->
+  | "fast_planner" | "fast_batch" | "enclosure_sum" | "enclosure_scalar"
+  | "enclosure_exponential" | "shared_greeks" | "production_boundary"
+  | "production_multi" | "planner_contract" | "prepared_division"
+  | "carry_cancellation" | "greek_cancellation" | "rho_midpoint"
+  | "american_pricing" | "american_cash" | "bermudan" | "american_piecewise"
+  | "american_greeks" | "american_greek_reuse" | "american_residual"
+  | "american_policy" | "american_work_order" | "american_compiled" ->
       [ [] ]
+  | "terminal_cash" -> [ [ "terminal_cash" ] ]
   | "finite_greeks" -> [ [ "finite_greeks" ] ]
   | "numerical_regressions" -> [ [ "regressions" ] ]
   | "oracle_assurance" | "iv_termination" | "normal_dd_reference" | "properties"
@@ -1130,7 +1831,13 @@ let guard ~cwd name =
   let actions =
     List.map
       (List.map (fun fixture ->
-           if fixture = "exchange_reference" then
+           if fixture = "american_iv" then
+             "_build/default/docs/evidence/american-iv/references.tsv"
+           else if fixture = "american_certification" then
+             "_build/default/docs/evidence/american-certification/reference-v2/references.tsv"
+           else if fixture = "terminal_cash" then
+             "_build/default/docs/evidence/american-forward-optimization/reference-v1/references.tsv"
+           else if fixture = "exchange_reference" then
              "_build/default/test/exchange_reference.tsv"
            else "_build/default/oracle/fixtures/" ^ fixture ^ ".txt"))
       (guard_arguments name)
@@ -1161,6 +1868,7 @@ let rec remove_tree path =
   else Sys.remove path
 
 let guard_controls () =
+  List.iter (fun m -> ignore (guard_arguments m.killer)) (catalog @ probes);
   let work = Filename.temp_dir "mutation-guard-controls" "" in
   Fun.protect
     ~finally:(fun () -> remove_tree work)

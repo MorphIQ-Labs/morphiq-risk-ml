@@ -5,6 +5,273 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Numerical chan
 
 ## [Unreleased]
 
+### American capability qualification (#120)
+
+- Qualify the delivered American/Bermudan API at implementation `4959ab4`.
+  All 572 frozen price outcomes, 920 Greek rows and three 30-row inverse
+  settings replay byte-identically to the retained candidate in both
+  development and release profiles. Unresolved references, refusals and
+  strict-target gaps are retained with explicit dispositions; see the
+  [qualification dossier](docs/american-qualification.md).
+- Add a public-package American consumer whose exact-word record the ordinary
+  suite checks natively and in bytecode on all three CI platforms, and which
+  `candidate_artifact.py` now requires from an isolated installed source
+  archive. Add `qualify_american.py` with failure controls.
+- No library source, served value, dependency, determinism digest or default CI
+  workload changes. No release, tag or acceptance decision is made.
+
+### Enclosed exponential scratch (#119)
+
+- Reuse bounded call-owned packing storage within both enclosure precisions'
+  exponential/expm1 evaluations. Arithmetic order, error bounds, public results
+  and work/cancellation contracts are preserved; no new boundary cache or FFI.
+- Matched singleton allocation falls 13.3% for Bermudan, 20.5% for piecewise
+  and 15.0% for piecewise-cash, with broadly unchanged latency. Shared European
+  certified consumers also allocate less; ordinary cash remains unchanged.
+  See the [qualification and retained evidence](docs/results-enclosure-exponential-scratch.md).
+
+### Compiled American and Bermudan requests (#118)
+
+- Add immutable `Batch.American` requests and `Planner.American` dated scenario
+  plans for existing estimated prices/Greeks, constant-sigma IV and guarded
+  certified reductions. Preserve typed failures and distinct assurance paths.
+- Freeze schedules and exact-word identities, roll fixed dates with explicit
+  cash sides, and stream bounded ordered outcomes with worker-owned scratch and
+  sink-accepted cancellation/failure prefixes. No aggregation or settlement.
+- Expose read-only private scalar configuration fields for canonical identity;
+  validating constructors remain mandatory. Existing scalar numerical owners
+  are unchanged. Both planners now reject unrepresentable total row counts even
+  when no outputs are requested; previously the calculation bound could miss this
+  overflow. See the [contract](docs/american-compiled.md)
+  and [qualification](docs/results-american-compiled.md).
+
+
+### Bounded American policy loops (#119)
+
+- Execute policy selection and tridiagonal solve/copy phases in bounded native
+  blocks with the same arithmetic, finite checks, work limits and cancellation
+  checkpoints. Full scalar price, Greek and inverse replay remains identical.
+- Matched ordinary put pricing and IV improve about 26–28%; cumulative allocation
+  is essentially unchanged. Retain the request-order-sensitive RSS diagnosis and
+  broader performance obligations in the [qualification report](docs/results-american-native-policy.md).
+
+### Terminal cash-call reduction (#119)
+
+- Reduce positive-expiry calls with all cash and exercise at expiry to the
+  original-input European payoff. Preserve event sides, the exact joint K+D,
+  uncertainty, admission, cancellation and resource limits.
+- Scalar price values, method/diagnostics, availability and cash-call inverse
+  endpoints intentionally change. Greek requests retain their qualified routes;
+  no certificate or cash-put inverse is added.
+- All 80 new strict independent terminal cases succeed (previously refused).
+  Eight existing price outcomes change at unchanged targets; the other 564
+  complete outcomes and all 920 Greek rows remain identical. See the
+  [numerical and performance report](docs/results-american-forward-optimization.md).
+
+### American inverse search optimization (#119)
+
+- Reduce full price calls with safeguarded interpolation, bounded overlap probes
+  and periodic midpoint fallback. Preserve full uncertainty-band signs, outward
+  interval-width acceptance, model/exercise identity and whole-request budgets.
+- Estimated interval endpoints and evaluation counts intentionally change;
+  availability under small budgets can change. All 30 original case outcomes
+  remain consistent at initial/refined/tight settings, with complete independent
+  reference containment and unchanged failure payloads. Existing price, Greek
+  and European implementations are unchanged.
+- See the [matched performance and numerical compatibility report](docs/results-american-iv-optimization.md)
+  for remaining costs, source-bound measurements and per-case reference gaps.
+
+### Estimated American/Bermudan implied volatility (#117)
+
+- Add `Early_exercise.Bsm.Implied_volatility`: private quotes and estimated
+  intervals for constant-volatility no-cash calls/puts and cash-dividend calls.
+  Preserve original exercise rights and event sides while replacing only sigma.
+- Include price refinement/arithmetic indicators in sign classification; require
+  the full volatility width and strict opposite endpoint signs. Plateaus,
+  unresolved prices, bounded exhaustion and estimated search-range exclusions
+  remain explicit. Cash puts and piecewise curve inversion are unsupported.
+- Existing prices, Greeks and European certified IV outcomes are unchanged.
+  See [contract, derivations and qualification](docs/american-implied-volatility.md).
+
+### Certified American/Bermudan reductions (#116)
+
+- Add `Early_exercise.Bsm.Certified` for no-cash expiry, terminal-only rights,
+  and zero-yield calls with nonnegative rates. Original inputs and proved exact
+  reductions feed outward arithmetic; validated currency limits and private
+  certificates distinguish unsupported, unresolved and exceeded-accuracy outcomes.
+- General stopping prices and all early-exercise Greeks remain estimated-only.
+  Existing estimated APIs and European values are unchanged. See the
+  [derivations, independent references and general proof gaps](docs/american-certification.md).
+
+### Greek allocation and residual optimization (#119)
+
+- Reuse successful boundary values across volatility perturbations within one
+  Greek request, carrying each value's arithmetic indicator into the receiving
+  solve and checking original rate/yield/slab dependencies.
+- Discard shared storage on incompatible shifts; charge value/error arrays to
+  existing surplus workspace and preserve the uncached fallback, logical work,
+  request ownership, cancellation and per-quantity uncertainty.
+- Execute residual rows in bounded native blocks with the original explicit
+  FMAs, separately rounded magnitude products, finite-check order and exact
+  logical visits/cancellation checkpoints.
+- See [qualification](docs/results-american-greek-optimization.md) for complete
+  price/Greek compatibility and controlled allocation/latency evidence.
+
+### Estimated American and Bermudan Greeks (#115)
+
+- Add per-request delta, gamma, parallel vega/rho and fixed-event daily theta to
+  constant and piecewise American/Bermudan contracts. Results retain price and
+  derivative diagnostics, identified perturbed prices and per-quantity failures.
+- Use spot-anchored spatial stencils, independent derivative refinements and
+  parallel bump/one-sided slope checks. Expiry, liquidation and exercise kinks
+  cannot become placeholder Greeks; work, ownership and cancellation are bounded.
+- These are estimates, not certificates. See [capability](docs/american-greeks.md)
+  and [qualification](docs/results-american-greeks.md) for unresolved references,
+  tight-target refusals, compatibility and measured costs.
+
+### Piecewise allocation reuse (#119)
+
+- Reuse immutable coefficient stencils and successful upper boundary scalars
+  within one price request, sharing a bounded surplus workspace allowance.
+- Prepare original matrix bands once per constant slab and inline row-budget
+  checks, retaining first-step arithmetic/failure order and per-step visits.
+- Retain original arithmetic on misses, grid/endpoint dependencies, logical
+  visits, cancellation, numerical diagnostics and constrained-workspace fallback.
+
+### Piecewise American and Bermudan coefficients (#114)
+
+- Add distinct immutable rate, yield and lognormal-volatility schedules through
+  `Early_exercise.Bsm.Piecewise`, with explicit horizons and right-continuous
+  levels. Reject incomplete/mismatched coverage and malformed partitions.
+- Align rollback with coefficient/cash/exercise events; preserve finite exercise
+  rights, integrate original-input discount/carry/variance, and handle interior
+  discount and deterministic exercise optima. Results remain estimated-only.
+- Preserve all 412 existing complete outcomes and independent scores. The new
+  40-case corpus passes 14 analytical comparisons at the primary target; refined
+  loose pricing passes 36 comparisons, with four references too wide to score.
+- Constant-path latency/allocation regression limits pass. New varying examples
+  cost about 0.57–0.92 s and allocate 219–341 MB cumulatively per price; further
+  allocation work remains #119. See [qualification](docs/results-american-piecewise.md)
+  for provenance, unavailable cases, raw samples and assurance limits.
+
+### Bermudan boundary-discount reuse (#119)
+
+- Reuse successful zero-stock boundary values by original slab and time-grid
+  identity within one request. Use only surplus workspace and retain uncached
+  fallback, cancellation points, arithmetic checks and logical work counts.
+- Preserve all 412 complete American/Bermudan campaign outcomes and independent
+  classifications. Paired Bermudan allocation falls 77.3% without cash
+  (178.9 → 40.5 MB) and 75.3% with cash (259.1 → 64.0 MB); median latency falls
+  about 25% in both cases. American performance is effectively unchanged.
+  See [qualification](docs/results-bermudan-boundary.md). Broader #119/#120
+  work and deployment targets remain open.
+
+### Explicit Bermudan exercise schedules (#113)
+
+- Add `Early_exercise.Bsm.admit_bermudan` with immutable, strictly ordered
+  exercise instants and explicit cash-event sides. Internal time refinement
+  never adds rights; deterministic stopping checks only listed instants.
+- Reuse bounded linear continuation and liquidator cash mapping with next-right
+  absorbing boundaries. Schedule identity and numerical failures stay explicit;
+  all successful outputs remain estimated-only.
+- Preserve all 284 complete American campaign outcomes and independent scores.
+  The frozen 32-case refined loose campaign has 26 independent passes, five
+  references too wide and one explicit runtime refusal; tight targets remain
+  limited. American performance is unchanged; measured Bermudan allocation of
+  179/259 MB without/with cash motivated the #119 boundary-discount follow-up
+  above. See [Bermudan evidence](docs/results-bermudan.md).
+
+### American spatial preparation reuse (#119)
+
+- Reuse immutable payoff and spatial bands across identical refinement grids
+  within one price request. A single-entry grid key bounds lifetime and memory;
+  solution/policy arrays, numerical operations and logical work remain unchanged.
+- Matched allocation falls 22.7% without cash (16.69 → 12.90 MB/request) and
+  15.3% with cash (49.75 → 42.15 MB), with broadly unchanged latency. All 284
+  complete reference outcomes and independent scores are unchanged. See the
+  [qualification report](docs/results-american-spatial-reuse.md).
+  Remaining cash allocation and broader #119/#120 obligations remain open.
+
+### American enclosure allocation follow-up (#119)
+
+- Fuse scalar enclosure operations and reuse private quotient packing storage;
+  share immutable payoff/stencil setup within each American boundary pair and
+  reuse the previous evaluated time coordinate. Public APIs, finite checks,
+  arithmetic, refinement policy and work-limit behavior remain unchanged.
+  Paired cash allocation falls 57% (115.8 → 49.7 MB), and no-cash allocation
+  falls 65% (48.3 → 16.7 MB), with broadly unchanged American latency.
+- Retain identical complete outcomes for all 284 American reference cases and
+  both-precision scalar enclosure replays, with exact-rational checks and
+  European certified regression measurements. See the
+  [qualification report](docs/results-american-enclosure-allocation.md).
+  American outputs remain estimated-only with unchanged strict-target limits.
+
+### American scalar allocation (#119)
+
+- Specialize float comparisons and inline finite/nonnegative checks in
+  `Early_exercise.Bsm`, removing temporary boxes from native solver row loops.
+  Preserve the arithmetic, refinement policy, work limits and public API.
+  On the paired shared-host cash workload, cumulative allocation falls from
+  1.76 GB to 115.5 MB (93.4%) and median latency from 737 to 450 ms (1.64×).
+- All 284 primary/loose, initial/refined reference outcomes match the #130
+  runtime, including complete diagnostics and failures; independent scoring is
+  unchanged. See the [paired performance and compatibility evidence](docs/results-american-allocation.md).
+  Successful American prices remain estimated-only, with the same strict-target
+  availability limitations. Remaining enclosure and batch work stays in #119.
+
+### Scheduled American cash dividends (#112)
+
+- Add `Early_exercise.Bsm.admit_cash`, a copied schedule with explicit event
+  sides, joint original-input cash sums and the absorbing jump `max(S-D,0)`.
+  Add event-aligned stepping, deterministic stopping and independent mapping
+  refinement. Cash European-premium diagnostics explicitly remain unavailable.
+- Extend refinement/result records with event/mapping diagnostics. This is an
+  intentional API shape change on the temporary American integration branch;
+  existing no-cash inputs, served values and European certificates are unchanged.
+- Retain the frozen 30-case independent/canonical campaign, failures and strict
+  versus loose scoring in [cash evidence](docs/american-cash-dividends.md).
+  Three optional mutation witnesses leave the seven-mutant default lane intact.
+
+### Estimated scalar American prices (#111)
+
+- Add `Early_exercise.Bsm`: opaque admitted inputs, bounded original OCaml
+  finite-difference/policy solver, analytical boundaries and deterministic
+  stopping, delayed opening, signed rates/yields, cancellation and optional
+  exercise/premium diagnostics. Results remain estimated-only; no European
+  certificate or default numerical behavior changes.
+- Retain all six frozen-corpus campaigns, including strict-request failures
+  and unresolved references. General prices are available under the separate
+  loose engineering configuration; that does not establish the original tight
+  target. See [capability, derivation and evidence](docs/american-pricing.md).
+- Add native/bytecode controls, negative type tests and two optional numerical
+  mutants; preserve the seven-mutant default CI lane and European replay digest.
+
+### Initial American reference corpus (#110)
+
+- Freeze and execute independent American reference generation before runtime
+  implementation: 41 constant-parameter cases, analytical/empirical uncertainty,
+  pinned QuantLib comparisons, exact extension witnesses and offline failure
+  controls. Retain eight unresolved references and all comparator exceptions.
+  See [scope and evidence](docs/american-references.md). No runtime pricing API,
+  European numerical behavior or default mutation scope changes.
+
+### American solver and assurance design (#109)
+
+- Define the American solver architecture and estimated-only assurance contract
+  for #109, including monotonicity/time-step guards, bounded policy solves,
+  tridiagonal backend ownership, frozen refinement/reference acceptance and the
+  #116 certification gate. Add reproducible exact-rational design witnesses;
+  no American runtime API or existing European numerical behavior changes.
+
+### American/Bermudan contract design (#108)
+
+- Define the planned BSM stopping model, immediate settlement, explicit exercise
+  and dividend-event sides, limited-liability cash dividends, piecewise inputs
+  and deterministic/negative-rate boundaries.
+- Record additive API ownership, distinct estimated/certified outcomes and
+  analytical examples in the [design](docs/american-model-contract.md).
+  This documentation adds no runtime capability or numerical changes.
+
 ### Bounded native Fast planner tiles (#8)
 
 - Batch eligible homogeneous Bachelier scenario rows on ARM64 single-worker

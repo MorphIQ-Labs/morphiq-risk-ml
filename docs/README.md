@@ -2,13 +2,35 @@
 
 Start with the [project README](../README.md) for installation and a certified
 pricing example. The current implementation includes the European scalar family,
-typed batches, and bounded scenario planning. The original slice proposal has
+typed batches, bounded scenario planning, and estimated scalar American and Bermudan prices and Greeks. The original slice proposal has
 been retired; it remains in Git history.
 
 - [Experimental baseline](experimental-baseline.md): claim owners, exact-candidate evidence and limitations.
 - [Open-source closeout](opensource-closeout.md): current provenance, packaging and security disposition.
 
 ## Current contracts
+
+- [American/Bermudan capability qualification](american-qualification.md): the frozen #120 dossier: complete corpus replay, adversarial coverage, retained unresolved rows, assurance/availability matrix, installed/cross-platform evidence, compatibility and pending obligations.
+- [Compiled American/Bermudan requests](american-compiled.md): typed fixed batches, dated scenario rolls, bounded streaming and separate assurance paths; [qualification and costs](results-american-compiled.md), plus the broader [workload/worker/allocation campaign](results-american-workloads.md).
+
+- [Bermudan boundary reuse](results-bermudan-boundary.md): bounded request-owned discounts, unchanged outcomes and paired allocation/latency evidence.
+
+- [Piecewise allocation reuse](results-piecewise-allocation.md): bounded stencil/boundary snapshots, complete-outcome compatibility and paired cost evidence.
+- [Piecewise coefficients](piecewise-american.md): distinct immutable curves, event-aligned rollback and [executed evidence](results-american-piecewise.md).
+- [Estimated American Greeks](american-greeks.md): spot delta/gamma, parallel vega/rho, fixed-event theta and explicit per-quantity uncertainty.
+- [Greek boundary optimization](results-american-greek-optimization.md): request-owned reuse, complete perturbation replay and paired cost evidence.
+- [American Greek qualification](results-american-greeks.md): independent and canonical comparisons, boundary/failure controls and measured costs.
+- [Bermudan pricing](bermudan-pricing.md): immutable finite exercise schedules, cash-side semantics, explicit uncertainty and bounded work.
+
+- [American/Bermudan implied volatility](american-implied-volatility.md): estimated constant-volatility intervals, monotonicity guards, quote boundaries and independent fixed-quote references.
+- [American native policy optimization](results-american-native-policy.md): bounded policy kernels, complete compatibility, paired latency and RSS diagnosis.
+- [American policy backend comparison](results-american-backends.md): actual matrices and complete requests, exact residual checks, and the decision to retain bounded native solving over OCaml/reference LAPACK alternatives.
+- [Remaining American allocation](results-american-remaining-allocation.md): sampled owners before exponential scratch reuse.
+- [Enclosed exponential scratch](results-enclosure-exponential-scratch.md): bounded private storage, matched American/European allocation savings and unchanged numerical outcomes.
+- [American forward optimization](results-american-forward-optimization.md): exact terminal cash-call reduction, numerical compatibility, and specialized-method evaluation.
+- [American inverse optimization](results-american-iv-optimization.md): safeguarded proposals, independent interval compatibility and paired latency/allocation evidence.
+- [Certified American/Bermudan reductions](american-certification.md): proved applicability, private price certificates, independent containment checks and remaining general-stopping obligations.
+- [Estimated American pricing](american-pricing.md): scalar BSM API, bounded solver, explicit unavailable outcomes and executed numerical capability.
 
 - [Fast scenario streaming](fast-planner.md): shared structural/scheduler contracts, distinct approximate prices and bounded output.
 
@@ -25,6 +47,26 @@ been retired; it remains in Git history.
 - [Planner stress evidence](planner-stress-results.md): forced failure schedules, bounded output accounting and separate process-memory observations.
 - [Public interface](../lib/morphiq_risk.mli) and [type audit](type-boundary-audit.md).
 - [Stability](stability.md), [determinism](determinism.md), and [numerical backend](numerical-backend-contract.md).
+
+## American model foundations and planned extensions
+
+- [American and Bermudan contract](american-model-contract.md): the #108 design
+  for optimal stopping, immediate settlement, explicit dividend-event sides,
+  limited-liability cash dividends and piecewise coefficients. This is the
+  foundation for Epic #107; it does not add an implemented pricing capability.
+
+- [American solver and assurance design](american-solver-design.md): the #109
+  monotone finite-difference/policy-iteration architecture, explicit estimated-only
+  results, frozen acceptance rules, tridiagonal backend boundary and certification
+  obligations. Includes executable discrete-algebra evidence, not a runtime pricer.
+
+- [Initial American references](american-references.md): #110's pinned canonical
+  comparison, independent lattice/analytical corpus, retained uncertainty and
+  offline failure controls. This prepares #111; no runtime American API is added.
+
+- [American cash dividends](american-cash-dividends.md): immutable schedules,
+  explicit event sides, joint liquidator jumps, independent mapping refinement
+  and the #112 reference/cost evidence.
 
 ## Numerical methods and verification
 
@@ -43,6 +85,13 @@ been retired; it remains in Git history.
 - [Numerical replacement plan](numerical-replacement-plan.md): staged replacement of AS241, CALERF and the QD-derived exponential, with qualification requirements.
 
 ## Evidence and history
+
+[American spatial preparation reuse](results-american-spatial-reuse.md) records
+request-local reuse across identical refinement grids. It follows the
+[enclosure pass](results-american-enclosure-allocation.md), which qualified scalar
+fusion, private quotient scratch and boundary-pair setup including European
+consumers, and the [first boxing pass](results-american-allocation.md).
+Broader performance work remains under #119.
 
 [Fast-batch SIMD integration](fast-simd-integration.md) records the staged
 preparation, native batch and planner ownership contracts.

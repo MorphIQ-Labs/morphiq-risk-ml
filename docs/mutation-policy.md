@@ -2,7 +2,7 @@
 
 The ordinary `ci` workflow retains the full accuracy/certification test suite
 on Linux x86-64, Linux arm64 and macOS arm64. Its required `mutation` job runs
-seven core mutants. The catalog currently contains **100
+seven core mutants. The catalog currently contains **177
 mechanisms**; the smaller counts below describe its historical growth. Each
 selected mutant still requires a clean baseline, a successful mutated
 build and failure of the designated independent numerical guard; compiler
@@ -83,6 +83,12 @@ controls cover the first attempt's exponential remainder, the exact product
 quantum shortcut and the fallback needed to preserve full-evaluator availability.
 The default core remains the same seven. Both arithmetic configurations run
 the independent ordinary primitive and model reference checks.
+
+The later exponential scratch optimization adds optional
+`enclosure-exponential-prefix`: packing the whole reusable array instead of its
+used prefix must fail the independent rational exponential containment or
+availability witness in `enclosure_exponential`. A changed replay digest is not
+its kill criterion. The total catalog is 177; the default core remains seven.
 
 ## Zero-volatility boundary regressions
 
@@ -254,3 +260,124 @@ contains 100 mechanisms including `native-planner-chunk-offset`, which repeats
 the first chunk instead of advancing its original offset. The dense-tile guard
 checks whole ordered rows across 256/257/512/513-row tiles; the seven-mutant core
 is unchanged.
+
+The optional `bermudan-finite-deterministic`, `bermudan-valuation-projection`
+and `bermudan-next-right-boundary` mutants use `bermudan`: a finite deterministic
+stopping strategy, immediate intrinsic payoff at a listed valuation date, and
+analytical discounted-strike bounds before the first right. These are optional;
+default PR CI still runs only the seven core mutants.
+
+The optional `american-cash-opening-side`, `american-cash-liquidator` and
+`american-cash-refinement` mutants are guarded by `american_cash`: event-side
+exercise eligibility, the limited-liability jump and independent mapping
+refinement. These do not change the seven-mutant default CI selection.
+
+The optional `american-stationary-stopping` and `american-delayed-opening`
+mechanisms exercise the original 250/9 deterministic maximum and rejection of
+pre-opening exercise through `american_pricing`. They add two entries to the
+optional catalog; the default seven remain unchanged. These are financial-model
+witnesses, not continuum accuracy proofs.
+
+### Scalar enclosure fusion and American setup reuse (#119)
+
+Three optional mechanisms cover transported scalar input radii, stale packing
+scratch slots and the orientation of a reused American stencil. The scalar
+witness checks exact-rational containment before compatibility fingerprints;
+changed replay bits alone are not a kill. The American witness requires the
+existing independently checked price capability. The full catalog at #135 contains 113
+mechanisms; default CI still selects the same seven core mutants.
+
+The optional `american-spatial-grid-key` fault omits domain expansion from the
+request-local preparation key. The reused-band length precondition must explicitly
+reject the wrong grid through the ordinary American capability witness after a
+successful build; source/replay identity alone is not the kill. Default core
+remains seven.
+
+Boundary reuse adds `bermudan-boundary-slab-key`: deliberately dropping slab
+and next-right identity must fail a numerical boundary or dependency witness.
+The catalog at #135 has 113 entries; the seven-mutant core is unchanged.
+
+### Piecewise coefficient schedules (#114)
+
+Four optional faults use `american_piecewise`: replacing the profile by its
+average, selecting a knot's left coefficient, omitting interior future discount
+optima, and keeping stale spatial coefficients across a knot. Their witnesses
+use distinct equal-integral exercise profiles, original-input analytical
+stationary/discount extrema and the independently refined volatility-profile
+reference. The #114 catalog contained 117 mechanisms; the core remains seven.
+
+The #119 allocation follow-up adds four optional faults: omitting stencil
+coefficient identity, aliasing cached snapshots to mutable working bands,
+omitting the call upper-boundary grid endpoint, and retaining matrix bands
+across changed constant slabs. Independent varying-volatility references and complete public outcomes across cache-disabled/partial/full
+workspace budgets witness these dependencies. The catalog now has 121 entries;
+default CI still runs seven.
+
+## Estimated American Greeks (#115)
+
+Five optional mechanisms cover the nonuniform gamma factor, calendar-theta sign,
+parallel shifting of every curve segment, valuation cash kinks and unequal
+one-sided slopes at deterministic stopping kinks. Their `american_greeks` guard
+compares integrated models with precision-refined independent price derivatives,
+a stochastic piecewise case with the pinned canonical campaign, and explicit
+non-differentiability contracts. They do not enter the seven-mutant CI core.
+The catalog now contains 126 mechanisms.
+
+
+## Greek boundary reuse (#119)
+
+Two optional faults use `american_greek_reuse`: borrowing volatility-shift
+boundaries after a rate change, and losing cached arithmetic indicators when
+starting a new solve. Cold public price requests and complete-result invariance
+across request order and uncached workspace budgets witness these dependencies.
+These are reuse consistency properties, not continuum accuracy proofs; the
+independent Greek/price campaigns remain separate. The catalog contains 167
+mechanisms. The default seven core mutants are unchanged.
+
+The optional `american-residual-fma` and `american-residual-screen` faults use
+`american_residual` to reject removal of an explicit FMA and halving of the
+roundoff screen. The independently executed OCaml operation graph also checks
+partial failures, chunking and input preservation; native and bytecode safety
+controls exercise the foreign boundary. The seven core selections are unchanged.
+
+The eight optional `american-certified-*` mechanisms challenge cash, exercise
+window, side, rate and yield guards, retained enclosure radius, requested limits
+and validated accuracy. Their `american_certification` witness uses committed
+independent interval endpoints and public failure/type controls. Compile errors
+and changed replay bits are not kills. The default seven core faults remain
+unchanged.
+
+## American inverse (#117)
+
+Twelve optional `american-iv-*` faults challenge quote validation, uncertainty in
+price signs, full interval width, bounded calls, cash-put applicability, the
+volatility coordinate, finite exercise rights, delayed opening, signed carry
+caps and cancellation. Their public `american_iv` witness combines independent
+fixed-quote reference intervals with constructed uncertainty/semantic controls.
+The existing certified-accuracy locator is scoped to its named constructor now
+that another validated type has the same predicate. Default CI retains seven
+core faults; all new mechanisms require explicit local/manual selection.
+
+The inverse progress and spacing faults additionally require low-vega bracket
+contraction and useful endpoint progress within fixed evaluation budgets.
+These are progress regressions; independent reference containment remains a
+separate accuracy check. Neither fault changes the seven-mutant core selection.
+
+Seven optional `terminal-cash-*` faults exercise terminal-only exercise and cash dates,
+call/put separation, before/after cash rights, exact effective-strike low words,
+payment inclusion and the separate Greek evaluation route. Their designated
+witness is the independent terminal-cash reference and control suite. They do
+not change the seven-mutant default CI selection.
+
+Ten optional `american-policy-*` faults challenge the native row operation graph,
+identity-row bands, pivots, finite failures, actual visits, aliases and callback/
+resource ordering. They do not change the seven core CI mechanisms.
+
+### Compiled American requests
+
+The nine optional `american-compiled-*` mutants exercise current-day cash and
+exercise retention, right-continuous knots, immutable cash ownership, complete
+operation identity, workspace/buffer admission, scalar cancellation and
+sink-accepted prefix accounting. `american_compiled` owns the payoff and
+precondition witnesses; replay equality is supplementary compatibility evidence.
+The catalog now contains 177 mechanisms; the default seven remain unchanged.

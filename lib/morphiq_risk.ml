@@ -13,11 +13,15 @@ module Batch = Batch
 module Scenario = Scenario
 module Planner = Planner
 module Exchange = Exchange
+module Early_exercise = Early_exercise
 module Production = Production
 
 module Internal = struct
   module Bachelier_fast = Bachelier.Fast_middle
   module Bachelier_native = Bachelier_native
+  module Plan_encoding = Plan_encoding
+  module American_residual = American_residual
+  module American_policy = American_policy
   module Elementary = Elementary
   module Cody = Cody
   module Split = Split

@@ -39,6 +39,20 @@ Compiler, arithmetic or backend work additionally follows the
 - `Black.Make` shares the lognormal kernel across carry/shift choices;
   `Bachelier` owns the normal model. Model-specific abstract admission types
   and volatility coordinates enforce structural separation.
+- `Early_exercise.Bsm` owns bounded, estimated-only scalar American and Bermudan prices
+  and [Greeks](docs/american-greeks.md). Its separate `Certified` module owns
+  [guarded exact reductions](docs/american-certification.md), with explicit
+  currency limits and private certificates; general stopping remains estimated-only.
+  Its separate `Implied_volatility` module owns [estimated constant-sigma inverses](docs/american-implied-volatility.md): preserve price uncertainty, whole-request work limits and explicit plateau outcomes. Cash-put monotonicity must not be assumed; an estimated interval is not a European `Iv.Root`.
+  A passing price does not qualify a derivative: preserve
+  per-quantity refinements, fixed-event theta, parallel curve coordinates and
+  explicit nonsmooth/unresolved outcomes.
+  Read [American capability](docs/american-pricing.md) and the
+  [finite exercise contract](docs/bermudan-pricing.md). Refining a numerical time
+  grid must never add Bermudan exercise rights. Refined grids and
+  small residuals are diagnostics, not continuum certificates; failures and
+  unresolved references cannot count as accuracy passes.
+- `Batch.American` and `Planner.American` own [typed early-exercise compilation](docs/american-compiled.md), fixed-date rolls and bounded unweighted streaming. Preserve event-side ordering, original schedule validation, typed assurance and sink-accepted prefixes. A rolled model is admitted once per row; solver reuse remains inside the scalar dependency contract.
 - `Exchange` owns certified scalar two-asset European exchange prices, with
   typed correlation, original-input covariance and private currency certificates.
   Read [its contract and limits](docs/exchange-prices.md); Greeks, inverse
@@ -210,7 +224,7 @@ failure controls before pushing them.
    Portability evidence covers the tested platforms, not all architectures.
 
 The IV contract work is tracked in
-[Bug #14](https://github.com/MorphIQ-Labs/morphiq-risk-ml/issues/14). Public positive roots now require the [exact-model rounding certificate](docs/certified-iv.md),
+[Bug #14](https://github.com/MorphIQ-Labs/morphiq-risk-ml/issues/14). European public positive roots now require the [exact-model rounding certificate](docs/certified-iv.md),
 with explicit uncertainty failures and bounded work. Do not claim that a rounded-evaluator bracket is an
 exact-model enclosure or that an iteration cap proves convergence. Distinguish invalid input,
 mathematical non-existence, insufficient representability and numerical
@@ -327,6 +341,10 @@ Read [the scenario contract](docs/scenario-planner.md). Its architecture lives i
   coordinates, currencies and factors. Partial totals are not complete totals.
   Check complete ordered outcomes across worker counts outside timing; replay
   equality establishes compatibility, not independent numerical accuracy.
+- Qualify allocation-counter scope before comparing workers. Coordinator
+  counters omit worker bodies; program-wide `Gc.stat` includes joined domains
+  but forces major collections. Keep that allocation experiment separate from
+  ordinary latency and label cumulative managed bytes separately from peak RSS.
 - Tune workers and tile size together against a one-worker reference. Domain
   startup can outweigh small Fast workloads. Include first-output latency,
   cancellation and buffer costs before recommending more workers or larger

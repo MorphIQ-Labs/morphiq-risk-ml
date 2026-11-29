@@ -30,6 +30,17 @@ the exact source, source-compatibility evidence, artifacts and validation.
 Independent-review and deployment decisions are assessed separately rather
 than treating all owner review as absent.
 
+The American/Bermudan capability (Epic #107) has its own
+[engineering qualification](american-qualification.md) at implementation
+`4959ab4d1dff3c00f22a39bc5e0b92f1de2f6efc`. It covers the complete frozen
+corpus, installed native/bytecode consumers, the three-platform exact-word
+record and the full mutation catalog. That changed scope does not inherit the
+European candidate's source-artifact qualification or any owner/reviewer
+decision. Before any acceptance record names an American candidate, it needs
+three-platform `candidate.yml` validation on the `main` merge commit, plus the
+#15/#16/#17 review, shadowing and owner decisions. Estimated-only outputs,
+unresolved references and strict-target gaps stay explicit limitations.
+
 ## Dossier and decision
 
 The [independent review package](independent-review-package.md) maps model,

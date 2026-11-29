@@ -1,0 +1,1324 @@
+{
+  "challenges": {
+    "coincident events": {
+      "bermudan": {
+        "loose-True": {
+          "call-cash-both": "pass",
+          "deterministic-both": "pass",
+          "deterministic-joint": "pass",
+          "put-cash-both": "pass",
+          "put-cash-joint": "pass",
+          "zero-time-before-after": "pass"
+        },
+        "primary-True": {
+          "call-cash-both": "runtime_unavailable",
+          "deterministic-both": "pass",
+          "deterministic-joint": "pass",
+          "put-cash-both": "runtime_unavailable",
+          "put-cash-joint": "runtime_unavailable",
+          "zero-time-before-after": "pass"
+        }
+      },
+      "cash": {
+        "loose-True": {
+          "call-coincident": "pass",
+          "call-zero-time-both": "pass",
+          "deterministic-joint": "pass",
+          "put-coincident": "pass",
+          "put-zero-time-both": "pass"
+        },
+        "primary-True": {
+          "call-coincident": "runtime_unavailable",
+          "call-zero-time-both": "pass",
+          "deterministic-joint": "pass",
+          "put-coincident": "runtime_unavailable",
+          "put-zero-time-both": "pass"
+        }
+      },
+      "piecewise": {
+        "loose-True": {
+          "cash-at-expiry-after": "pass",
+          "cash-at-expiry-before": "pass",
+          "cash-at-valuation": "pass",
+          "cash-coefficient-after": "pass",
+          "cash-coefficient-before": "pass",
+          "cash-coefficient-both": "pass",
+          "joint-cash-knot": "pass"
+        },
+        "primary-True": {
+          "cash-at-expiry-after": "runtime_unavailable",
+          "cash-at-expiry-before": "runtime_unavailable",
+          "cash-at-valuation": "runtime_unavailable",
+          "cash-coefficient-after": "runtime_unavailable",
+          "cash-coefficient-before": "runtime_unavailable",
+          "cash-coefficient-both": "runtime_unavailable",
+          "joint-cash-knot": "runtime_unavailable"
+        }
+      }
+    },
+    "large dividends/joint sums": {
+      "bermudan": {
+        "loose-True": {
+          "deterministic-large": "pass",
+          "put-liquidator": "pass"
+        },
+        "primary-True": {
+          "deterministic-large": "pass",
+          "put-liquidator": "pass"
+        }
+      },
+      "cash": {
+        "loose-True": {
+          "call-large": "pass",
+          "deterministic-rounded-sum": "pass",
+          "put-large": "pass",
+          "unrepresentable-joint": "runtime_unavailable"
+        },
+        "primary-True": {
+          "call-large": "runtime_unavailable",
+          "deterministic-rounded-sum": "pass",
+          "put-large": "pass",
+          "unrepresentable-joint": "runtime_unavailable"
+        }
+      }
+    },
+    "negative rates/yields": {
+      "american": {
+        "loose-True": {
+          "call-negative-rate": "pass",
+          "call-negative-yield": "pass",
+          "deterministic-negative-call": "pass",
+          "negative-boundaries-100": "pass",
+          "negative-boundaries-140": "pass",
+          "negative-boundaries-60": "pass",
+          "negative-boundaries-90": "pass",
+          "put-negative-rate": "pass",
+          "put-negative-yield": "pass"
+        },
+        "primary-True": {
+          "call-negative-rate": "runtime_unavailable",
+          "call-negative-yield": "runtime_unavailable",
+          "deterministic-negative-call": "pass",
+          "negative-boundaries-100": "runtime_unavailable",
+          "negative-boundaries-140": "pass",
+          "negative-boundaries-60": "pass",
+          "negative-boundaries-90": "pass",
+          "put-negative-rate": "runtime_unavailable",
+          "put-negative-yield": "runtime_unavailable"
+        }
+      },
+      "bermudan": {
+        "loose-True": {
+          "absorbing-negative-rate": "pass",
+          "call-negative-rate": "pass",
+          "cash-negative-rate": "reference_too_wide",
+          "put-negative-rate": "reference_too_wide",
+          "zero-strike-negative-yield": "pass"
+        },
+        "primary-True": {
+          "absorbing-negative-rate": "pass",
+          "call-negative-rate": "runtime_unavailable",
+          "cash-negative-rate": "runtime_unavailable",
+          "put-negative-rate": "runtime_unavailable",
+          "zero-strike-negative-yield": "pass"
+        }
+      },
+      "cash": {
+        "loose-True": {
+          "call-negative-rates": "pass",
+          "put-negative-rates": "pass",
+          "zero-stock-negative-rate": "pass"
+        },
+        "primary-True": {
+          "call-negative-rates": "runtime_unavailable",
+          "put-negative-rates": "runtime_unavailable",
+          "zero-stock-negative-rate": "pass"
+        }
+      },
+      "piecewise": {
+        "loose-True": {
+          "rate-negative-then-positive": "pass",
+          "rate-positive-then-negative": "pass",
+          "yield-sign-changing-call": "pass"
+        },
+        "primary-True": {
+          "rate-negative-then-positive": "runtime_unavailable",
+          "rate-positive-then-negative": "runtime_unavailable",
+          "yield-sign-changing-call": "runtime_unavailable"
+        }
+      }
+    },
+    "short maturity": {
+      "american": {
+        "loose-True": {
+          "call-short": "pass",
+          "put-short": "pass"
+        },
+        "primary-True": {
+          "call-short": "runtime_unavailable",
+          "put-short": "runtime_unavailable"
+        }
+      },
+      "bermudan": {
+        "loose-True": {
+          "put-short": "runtime_unavailable"
+        },
+        "primary-True": {
+          "put-short": "runtime_unavailable"
+        }
+      },
+      "piecewise": {
+        "loose-True": {
+          "short-irregular": "reference_too_wide"
+        },
+        "primary-True": {
+          "short-irregular": "runtime_unavailable"
+        }
+      }
+    },
+    "sparse tails/moneyness/scaling/long high volatility": {
+      "american": {
+        "loose-True": {
+          "call-120": "unresolved_reference",
+          "call-80": "unresolved_reference",
+          "call-long-high-vol": "runtime_unavailable",
+          "call-zero-scale": "pass",
+          "probability-stress": "unresolved_reference",
+          "put-120": "unresolved_reference",
+          "put-80": "unresolved_reference",
+          "put-deep-exercise": "pass",
+          "put-long-high-vol": "runtime_unavailable",
+          "put-scaled--20": "pass",
+          "put-scaled-20": "pass",
+          "put-zero-scale": "pass"
+        },
+        "primary-True": {
+          "call-120": "runtime_unavailable",
+          "call-80": "runtime_unavailable",
+          "call-long-high-vol": "runtime_unavailable",
+          "call-zero-scale": "pass",
+          "probability-stress": "unresolved_reference",
+          "put-120": "runtime_unavailable",
+          "put-80": "runtime_unavailable",
+          "put-deep-exercise": "pass",
+          "put-long-high-vol": "runtime_unavailable",
+          "put-scaled--20": "runtime_unavailable",
+          "put-scaled-20": "runtime_unavailable",
+          "put-zero-scale": "pass"
+        }
+      },
+      "bermudan": {
+        "loose-True": {
+          "put-sparse": "pass"
+        },
+        "primary-True": {
+          "put-sparse": "runtime_unavailable"
+        }
+      },
+      "piecewise": {
+        "loose-True": {
+          "near-zero-stock-changing-rate": "pass"
+        },
+        "primary-True": {
+          "near-zero-stock-changing-rate": "runtime_unavailable"
+        }
+      }
+    },
+    "two exercise boundaries": {
+      "american": {
+        "loose-True": {
+          "negative-boundaries-100": "pass",
+          "negative-boundaries-140": "pass",
+          "negative-boundaries-60": "pass",
+          "negative-boundaries-90": "pass"
+        },
+        "primary-True": {
+          "negative-boundaries-100": "runtime_unavailable",
+          "negative-boundaries-140": "pass",
+          "negative-boundaries-60": "pass",
+          "negative-boundaries-90": "pass"
+        }
+      }
+    },
+    "zero/near-zero volatility": {
+      "american": {
+        "loose-True": {
+          "call-low-vol": "pass",
+          "deterministic-interior": "pass",
+          "deterministic-negative-call": "pass",
+          "deterministic-put": "pass",
+          "put-low-vol": "unresolved_reference"
+        },
+        "primary-True": {
+          "call-low-vol": "runtime_unavailable",
+          "deterministic-interior": "pass",
+          "deterministic-negative-call": "pass",
+          "deterministic-put": "pass",
+          "put-low-vol": "runtime_unavailable"
+        }
+      },
+      "bermudan": {
+        "loose-True": {
+          "deterministic-after": "pass",
+          "deterministic-both": "pass",
+          "deterministic-joint": "pass",
+          "deterministic-large": "pass",
+          "deterministic-middle": "pass",
+          "deterministic-sparse": "pass",
+          "put-low-vol": "reference_too_wide"
+        },
+        "primary-True": {
+          "deterministic-after": "pass",
+          "deterministic-both": "pass",
+          "deterministic-joint": "pass",
+          "deterministic-large": "pass",
+          "deterministic-middle": "pass",
+          "deterministic-sparse": "pass",
+          "put-low-vol": "runtime_unavailable"
+        }
+      },
+      "cash": {
+        "loose-True": {
+          "deterministic-interior": "pass",
+          "deterministic-joint": "pass",
+          "deterministic-rounded-sum": "pass"
+        },
+        "primary-True": {
+          "deterministic-interior": "pass",
+          "deterministic-joint": "pass",
+          "deterministic-rounded-sum": "pass"
+        }
+      },
+      "piecewise": {
+        "loose-True": {
+          "deterministic-cash-both": "pass",
+          "deterministic-cash-knot": "pass",
+          "deterministic-finite-rights": "pass",
+          "deterministic-stationary": "pass",
+          "zero-volatility-first": "pass",
+          "zero-volatility-last": "pass",
+          "zero-volatility-middle": "pass"
+        },
+        "primary-True": {
+          "deterministic-cash-both": "pass",
+          "deterministic-cash-knot": "pass",
+          "deterministic-finite-rights": "pass",
+          "deterministic-stationary": "pass",
+          "zero-volatility-first": "runtime_unavailable",
+          "zero-volatility-last": "runtime_unavailable",
+          "zero-volatility-middle": "runtime_unavailable"
+        }
+      }
+    }
+  },
+  "ci": {
+    "full_mutation": {
+      "baseline": "passes (185 s)",
+      "catalog": 177,
+      "conclusion": "success",
+      "head": "1e3f37c863a9b3b03edb2cc0c0d5acd5d9a90d48",
+      "killed_as_catalogued": 177,
+      "log": "mutation-full.log",
+      "run": 46192070752,
+      "workflow": "mutation-full.yml"
+    },
+    "pull_request_checks": {
+      "checks": [
+        "test (ubuntu-24.04)",
+        "test (ubuntu-24.04-arm)",
+        "test (macos-15)",
+        "format",
+        "mutation"
+      ],
+      "conclusion": "success",
+      "head": "1e3f37c863a9b3b03edb2cc0c0d5acd5d9a90d48",
+      "run": 46192075676
+    },
+    "superseded": [
+      {
+        "conclusion": "cancelled",
+        "head": "85c534e",
+        "jobs": {
+          "format": "success",
+          "mutation": "failure",
+          "test (macos-15)": "cancelled",
+          "test (ubuntu-24.04)": "success",
+          "test (ubuntu-24.04-arm)": "success"
+        },
+        "reason": "core mutation baseline failed: bytecode American record lacked stub-library path; macOS job cancelled when 1e3f37c was pushed",
+        "run": 46190480183,
+        "workflow": "ci.yml"
+      },
+      {
+        "conclusion": "failure",
+        "head": "85c534e",
+        "reason": "mutation-profile baseline: same stub-library path defect; fixed in 1e3f37c",
+        "run": 46190491293,
+        "workflow": "mutation-full.yml"
+      }
+    ]
+  },
+  "implementation_commit": "4959ab4d1dff3c00f22a39bc5e0b92f1de2f6efc",
+  "local_artifact": {
+    "american": {
+      "consumer_sha256": "e4b4c90e63dd12778e4c4395a2ea1b2ec2c467fc7e6017ea433b6b1da5d1aa78",
+      "modes": {
+        "bytecode": {
+          "classes": {
+            "accuracy_not_demonstrated": 1,
+            "certified": 3,
+            "control": 58,
+            "estimate": 9,
+            "estimated": 25,
+            "invalid_input": 8,
+            "refused": 7,
+            "unavailable": 5
+          },
+          "matches_qualified": true,
+          "output_sha256": "b492e597608dadf37a95ecd4b11937feb710e305a704ce05b78b21dfb1b4693d",
+          "records": 117
+        },
+        "native": {
+          "classes": {
+            "accuracy_not_demonstrated": 1,
+            "certified": 3,
+            "control": 58,
+            "estimate": 9,
+            "estimated": 25,
+            "invalid_input": 8,
+            "refused": 7,
+            "unavailable": 5
+          },
+          "matches_qualified": true,
+          "output_sha256": "b492e597608dadf37a95ecd4b11937feb710e305a704ce05b78b21dfb1b4693d",
+          "records": 117
+        }
+      },
+      "reference_sha256": "b492e597608dadf37a95ecd4b11937feb710e305a704ce05b78b21dfb1b4693d",
+      "scope": "Installed public American/Bermudan price, cash, Bermudan, piecewise, certified-reduction, Greek, inverse, Batch.American and Planner.American exact-word record; a replay/portability control, not an accuracy reference."
+    },
+    "commit": "1e3f37c863a9b3b03edb2cc0c0d5acd5d9a90d48",
+    "exchange": {
+      "bytecode": {
+        "accuracy_exceeded": 5,
+        "invalid_accuracy": 2,
+        "invalid_input": 7,
+        "numerical_failure": 10,
+        "served": 625
+      },
+      "native": {
+        "accuracy_exceeded": 5,
+        "invalid_accuracy": 2,
+        "invalid_input": 7,
+        "numerical_failure": 10,
+        "served": 625
+      }
+    },
+    "installed_notices": 11,
+    "platform": "macOS-27.2.1-arm64-arm-64bit-Mach-O",
+    "report": "local-artifact-report.json",
+    "source_archive_sha256": "48e97790e8bc31bb5d56f79c6f58ea3ce6af9579d305ec4fc5646c1c9d622e60",
+    "tree": "59e21dd51277f41686860c27db6af07930d1dbff"
+  },
+  "qualification_commit": "1e3f37c863a9b3b03edb2cc0c0d5acd5d9a90d48",
+  "raw_archive": {
+    "members": 491,
+    "path": "raw.tar.gz",
+    "sha256": "0eae8540989f09603486bba17cae684ed2c71dcac683c9f4127f7616adec73ce"
+  },
+  "references_sha256": {
+    "docs/evidence/american-cash/arithmetic.json": "10499e3a3d983720c33d823b05ccc1797b8e6c132e9502afe33e527e7d75c765",
+    "docs/evidence/american-cash/build.json": "df83e6f11ec37b648e399aef2f2dd924d5bd6c8cb016c1f13043880bed485ce6",
+    "docs/evidence/american-cash/canonical-comparisons.json": "1e4111f1dbdeb83f63e8550cb019650fa789488dea62e7b2c0fff358cad2255f",
+    "docs/evidence/american-cash/cases-v1.json": "43fa4bd14a488bb4886999cf10792def7075b102622704998be4eaa93c902ff5",
+    "docs/evidence/american-cash/installed-consumer.json": "59c3837f13568a28978055bb5a6ece6b6c721909242b592e77cb232bbac7f709",
+    "docs/evidence/american-cash/manifest.json": "794e9d30ad71d7d03a23086332e62483869e0558d3de29daf4b286608473ee22",
+    "docs/evidence/american-cash/mutations-final.log.gz": "f96e2c551da5957feecfb9c578fdf8e37909994d3d8ba1d3774e86ce8560d1da",
+    "docs/evidence/american-cash/mutations.log.gz": "12466f76c330e8c59cd8badcfe5b8e106fca42e72032bc38c85cc9970113930e",
+    "docs/evidence/american-cash/numerical-source.json": "9a44fc8d064ae646a94db7c24168079831422fc2fb0ca7cf61d7653b17134ecc",
+    "docs/evidence/american-cash/performance.json": "d98d43c8e4ac8ad25258e504b930147787ad52c50b4efc3953a68f26c23195a8",
+    "docs/evidence/american-cash/preliminary/README.md": "a4970163e414e3668a7ff56a5e4bfc8433e26c04b70cb2ae384af040cbb7325c",
+    "docs/evidence/american-cash/preliminary/final-refined-loose/input.txt": "6ebfec0e206968570c229aa61817f26d1c807e79f3d0432e4b4f1938f8d4104f",
+    "docs/evidence/american-cash/preliminary/final-refined-loose/results.json": "1c104f13df90ddfd37cb0d7a9ce7eb461281dd83a17dc33653ea9f3bc2760657",
+    "docs/evidence/american-cash/preliminary/final-refined-loose/stdout.tsv": "0b6ccfc16d66bc5e9b586171998d3a555a8f5904e10bb1a4407eab43988f0b4f",
+    "docs/evidence/american-cash/preliminary/final-refined-loose/stdout.tsv.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "docs/evidence/american-cash/preliminary/final-refined-primary/input.txt": "7e41b0e6e545c76031939137211652c7c5c9dc4a3235c2af4d1313f4e858b538",
+    "docs/evidence/american-cash/preliminary/final-refined-primary/results.json": "98d493a8eab5878e4058448bd293d0c20fb499e54c2ce10bbd57b62e8afad6c4",
+    "docs/evidence/american-cash/preliminary/final-refined-primary/stdout.tsv": "60b80d141b425e8fbca427e49b40efa6d36d5e2d3b1e46ce21196d041fdb4b59",
+    "docs/evidence/american-cash/preliminary/final-refined-primary/stdout.tsv.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "docs/evidence/american-cash/preliminary/initial-primary-scored/input.txt": "7e41b0e6e545c76031939137211652c7c5c9dc4a3235c2af4d1313f4e858b538",
+    "docs/evidence/american-cash/preliminary/initial-primary-scored/results.json": "f7951416d0cfd14715eaeef6c15f77c80a08c163c1541431192c4bf0d6c88c03",
+    "docs/evidence/american-cash/preliminary/initial-primary-scored/stdout.tsv": "f9e5264c15f88a593225cbf24d256eab013a9ac46c65a4be8683a66c7777235d",
+    "docs/evidence/american-cash/preliminary/initial-primary-scored/stdout.tsv.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "docs/evidence/american-cash/preliminary/initial-primary/input.txt": "7e41b0e6e545c76031939137211652c7c5c9dc4a3235c2af4d1313f4e858b538",
+    "docs/evidence/american-cash/preliminary/initial-primary/stdout.tsv": "f9e5264c15f88a593225cbf24d256eab013a9ac46c65a4be8683a66c7777235d",
+    "docs/evidence/american-cash/preliminary/initial-primary/stdout.tsv.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "docs/evidence/american-cash/preliminary/no-cash-primary/input.txt": "0e8c0d764dac838b236319b1d363391683b99e013ac689955099c35b2ba46248",
+    "docs/evidence/american-cash/preliminary/no-cash-primary/results.json": "28a653fcc91f4f1a48c60917c7a959cdd153fd6afbbea07bf0ce430fc01375d9",
+    "docs/evidence/american-cash/preliminary/no-cash-primary/stdout.tsv": "e3cb777e39a075a4ee33afa449987e00dc0adc49930120239ffdb94065bea20f",
+    "docs/evidence/american-cash/preliminary/no-cash-primary/stdout.tsv.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "docs/evidence/american-cash/preliminary/refined-loose/input.txt": "6ebfec0e206968570c229aa61817f26d1c807e79f3d0432e4b4f1938f8d4104f",
+    "docs/evidence/american-cash/preliminary/refined-loose/results.json": "78e6749fe8df5e5c6652a6e2a8ededd31f48ae986202676f4bd13da72486ee40",
+    "docs/evidence/american-cash/preliminary/refined-loose/stdout.tsv": "7400cd40b38466bdaafadb192b943c890620e3a435f1da20a9f11fd35c06c23a",
+    "docs/evidence/american-cash/preliminary/refined-loose/stdout.tsv.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "docs/evidence/american-cash/protocol.md": "0df464e76fa0ad9cecf04a88e3519d52fec1639eaf061107f7825edec84dd6a9",
+    "docs/evidence/american-cash/quadrature-input.txt": "694a74cbf6052c2cee782c4911ebe3e4667dbac3ef5f36827fb7dc1b329d7c1d",
+    "docs/evidence/american-cash/quadrature.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "docs/evidence/american-cash/quadrature.tsv": "a53e22496863a7eb7b9396b9e469d3532d352588f4aff569927ed57c6e864612",
+    "docs/evidence/american-cash/qualified-initial-loose/input.txt": "6ebfec0e206968570c229aa61817f26d1c807e79f3d0432e4b4f1938f8d4104f",
+    "docs/evidence/american-cash/qualified-initial-loose/results.json": "ae9e56add7ca108b0543c7a27b44bc184c47b7b8153d5b90d5462604c5bc2c27",
+    "docs/evidence/american-cash/qualified-initial-loose/stdout.tsv": "9d46b55541d0d4eb36c5da054f46ddd8d65dbf22d49e02bc33fdd60036b5beca",
+    "docs/evidence/american-cash/qualified-initial-loose/stdout.tsv.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "docs/evidence/american-cash/qualified-initial-primary/input.txt": "7e41b0e6e545c76031939137211652c7c5c9dc4a3235c2af4d1313f4e858b538",
+    "docs/evidence/american-cash/qualified-initial-primary/results.json": "9a1886a8c32915d25797607983060f999082b9b741704e35e72372beb0764db6",
+    "docs/evidence/american-cash/qualified-initial-primary/stdout.tsv": "edf16f19991774f4e9e160faf471673489fa534c795d8cfc6f8919d496caceb4",
+    "docs/evidence/american-cash/qualified-initial-primary/stdout.tsv.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "docs/evidence/american-cash/qualified-no-cash-loose/input.txt": "5842b5a7a2be0ac59b3e2ac3429d2bc65e1f2dc5248e1fdba753075a3e60d6ff",
+    "docs/evidence/american-cash/qualified-no-cash-loose/results.json": "fe5db0eae15b47c6c42125314c8a76c36b71be47fb397db0c5f41c95b36894ab",
+    "docs/evidence/american-cash/qualified-no-cash-loose/stdout.tsv": "e512d5d2bbd05e45ceb3577b65d1e9e0b4f73228489da79626b3e7af1164f3ad",
+    "docs/evidence/american-cash/qualified-no-cash-loose/stdout.tsv.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "docs/evidence/american-cash/qualified-no-cash-primary/input.txt": "0e8c0d764dac838b236319b1d363391683b99e013ac689955099c35b2ba46248",
+    "docs/evidence/american-cash/qualified-no-cash-primary/results.json": "28a653fcc91f4f1a48c60917c7a959cdd153fd6afbbea07bf0ce430fc01375d9",
+    "docs/evidence/american-cash/qualified-no-cash-primary/stdout.tsv": "e3cb777e39a075a4ee33afa449987e00dc0adc49930120239ffdb94065bea20f",
+    "docs/evidence/american-cash/qualified-no-cash-primary/stdout.tsv.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "docs/evidence/american-cash/qualified-refined-loose/input.txt": "6ebfec0e206968570c229aa61817f26d1c807e79f3d0432e4b4f1938f8d4104f",
+    "docs/evidence/american-cash/qualified-refined-loose/results.json": "e46d7ad9ba5f9c5331943d4f8d28590053c41514e31eae4b0164aba54a72e6f8",
+    "docs/evidence/american-cash/qualified-refined-loose/stdout.tsv": "0b6ccfc16d66bc5e9b586171998d3a555a8f5904e10bb1a4407eab43988f0b4f",
+    "docs/evidence/american-cash/qualified-refined-loose/stdout.tsv.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "docs/evidence/american-cash/qualified-refined-primary/input.txt": "7e41b0e6e545c76031939137211652c7c5c9dc4a3235c2af4d1313f4e858b538",
+    "docs/evidence/american-cash/qualified-refined-primary/results.json": "e72a7daba8657c222bfd839afc51490a8033a0518536d860750ca578115b5d3f",
+    "docs/evidence/american-cash/qualified-refined-primary/stdout.tsv": "60b80d141b425e8fbca427e49b40efa6d36d5e2d3b1e46ce21196d041fdb4b59",
+    "docs/evidence/american-cash/qualified-refined-primary/stdout.tsv.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "docs/evidence/american-cash/quantlib-input.txt": "0f7e69890e3e7f60fe35b8e31e75008182e175f78142c3b81f9b02419b4cf15a",
+    "docs/evidence/american-cash/quantlib.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "docs/evidence/american-cash/quantlib.tsv": "541b4875fb9b0f211a6412ea0e7bff6a4fd5378f22652c85734f9ad57afe2c93",
+    "docs/evidence/american-cash/references.json": "911bef254799f65d809935e2543aa16a6a8eb0428d59d83ce4f1bdeb255ff3a6",
+    "docs/evidence/american-cash/runner-controls.json": "3f7899ef96e2aa2ef3fa168840f8b66992187521002f01001f8fd3d88c0573a9",
+    "docs/evidence/american-cash/tests-dev.log.gz": "807d33c445dc0f21baffc666199a146f79c525ab8161bfadddab77ed58fbdffc",
+    "docs/evidence/american-cash/tests-release-final.log.gz": "8bb239ea21893e90564d6cf3508cf49dd082e6b23068668fcc7a2fe185981c6a",
+    "docs/evidence/american-cash/tests-release.log.gz": "2eb6f68d2c0e73fcadd9abe0ddc07cc1aa8d1cdc28acd2e85a845066502abf9a",
+    "docs/evidence/american-cash/validation.json": "90587b6a2d68aeb705e89941c8786d5d4dc52077ba70fff692f72840f34005d3",
+    "docs/evidence/american-certification/feasibility.json": "ac4833de97a2e75fef1e1487feb40037891f34cafe0345b8efe9ce0103e5ce21",
+    "docs/evidence/american-certification/protocol.md": "4929df7a44cefdd5be16b07221c1ca4f601994ba481bef4a292528440b5aed01",
+    "docs/evidence/american-certification/qualification/attempt1-installed-summary.log.gz": "06fcf889bbebae1f6d25bcb779e4227aea7f6b30cd4b3be7f3228dc54fb383a1",
+    "docs/evidence/american-certification/qualification/attempt1-installed.json.gz": "e1dc15f52f5569e0e1b4c584fc8f0134926aeea33b3eba06372a4e4973c3752d",
+    "docs/evidence/american-certification/qualification/attempt1-qualify_installed.py.gz": "e7f52341955ef4e2e31d8fbc41b8758ce66c8788ce831b281cf86f0b61dd1771",
+    "docs/evidence/american-certification/qualification/development.json": "49e8774edc2f1c07927d61d222355a17a4e1534f88dda3231a83323325521eec",
+    "docs/evidence/american-certification/qualification/development.log.gz": "b22770f0e3baf573b14f094de70d7220a2745303d974a9b66eaa266b7bd76a0f",
+    "docs/evidence/american-certification/qualification/installed-bytecode.log.gz": "42a76f9d00dd66bee26d417767a47423e417435ee460d91daaee7bc6ae0c35b1",
+    "docs/evidence/american-certification/qualification/installed-hashes.json.gz": "37948633c59f23152211c132c6fa8f39f7a4415971dbcca68d45804426ab92c6",
+    "docs/evidence/american-certification/qualification/installed-native.log.gz": "42a76f9d00dd66bee26d417767a47423e417435ee460d91daaee7bc6ae0c35b1",
+    "docs/evidence/american-certification/qualification/installed-summary.log.gz": "5832c85e0cbe4aaeb697658b8ca3a1c470add49306d9df3c12bdc16a3d577b09",
+    "docs/evidence/american-certification/qualification/installed.json.gz": "45194b7400246b72c6aeacd5177545711678b996826dac11224f6fa1ceb71dda",
+    "docs/evidence/american-certification/qualification/manifest.json": "d2c5f028502afc01ae22aca5d63932b839cde421bb56cf549fbeb7ea5313e453",
+    "docs/evidence/american-certification/qualification/measure.py": "e8ffa360ef59aa0e908979cbae712814b25b133addaa3bf6710c123e41ec95af",
+    "docs/evidence/american-certification/qualification/mutations.json": "9ed7fa1588b6ce708effcb97c7903d86ced5efdf947856c2226eb7ac061964f0",
+    "docs/evidence/american-certification/qualification/mutations.log.gz": "26d9740bba8bdb6c83672ccc731db2d7d0ea2bb30dfea4116fcc8060de8a34cb",
+    "docs/evidence/american-certification/qualification/prototype/manifest.json": "b94d5f65cbafbdb5116af3eee3b40f9530d5ae8690482ba1f1cc854f9f9925f7",
+    "docs/evidence/american-certification/qualification/prototype/morphiq-american-certification-build.log.gz": "504f6df5562f7b80d337b74816b34e07ef08488a40caba353547764457f88373",
+    "docs/evidence/american-certification/qualification/prototype/morphiq-american-certification-controls.log.gz": "504f6df5562f7b80d337b74816b34e07ef08488a40caba353547764457f88373",
+    "docs/evidence/american-certification/qualification/prototype/morphiq-american-certification-controls2.log.gz": "8ccca4dff5a929ec0d94dc52ff44e376c15cd0496f6055741da6b4da06eb1d5e",
+    "docs/evidence/american-certification/qualification/prototype/morphiq-american-certification-controls3.log.gz": "91600e2a023a855ea106f15548db932cf4eb763945997550bb04defa8bb7b71a",
+    "docs/evidence/american-certification/qualification/prototype/morphiq-american-certification-controls4.log.gz": "206a7ea800ef3e2c5d0698f1f87d0960016280cda7c09db557b68ff7b0c5ab08",
+    "docs/evidence/american-certification/qualification/prototype/morphiq-cert-build.log.gz": "206a7ea800ef3e2c5d0698f1f87d0960016280cda7c09db557b68ff7b0c5ab08",
+    "docs/evidence/american-certification/qualification/prototype/morphiq-cert-fmt.log.gz": "09aff3d7e946b9b1552da18191d574f0b00ce5f2ec7016f67a7f577bb9829cef",
+    "docs/evidence/american-certification/qualification/prototype/morphiq-cert-fmt2.log.gz": "77724f296f1d1801d04507446bba2cc96d9b491eac67b6930c0e51563398c4ef",
+    "docs/evidence/american-certification/qualification/qualify_installed.py": "df126ff7d0acffd6313fe95b72c455ad9a1ca54d5e398fe7eb4a60dd3c451429",
+    "docs/evidence/american-certification/qualification/release-build.json": "637089b13f72e08f07e85507ef13d73e8b3769a914f26768a2951f640aa16f7b",
+    "docs/evidence/american-certification/qualification/release-build.log.gz": "9ceffb7310338057cfe71a4ae1e2c98d2c485d81cdef906532a801f457a38d64",
+    "docs/evidence/american-certification/qualification/release.json": "c3ce392e92cb5829bbf3e99d5e9c553db5f6fc2e80aa382bd4a8b67b90c9a353",
+    "docs/evidence/american-certification/qualification/release.log.gz": "2317a9430fd84fdc57ff28f8622ab770bc35947b0a2bf4b02c4653877d698be9",
+    "docs/evidence/american-certification/qualification/source.json": "d22428243e84a4b43ee86826fcc687d0979abaf25d25fdd0598b8008d9ef593e",
+    "docs/evidence/american-certification/qualification/summary.json": "01aeadd3d4dc5ada0443bafddc1a32e1931ea06ee2e177303579a693bba09687",
+    "docs/evidence/american-certification/qualification/timing-0.log.gz": "4d89362db877901b1700cba8b538cacb2031f45894672f07bc213a70453157cb",
+    "docs/evidence/american-certification/qualification/timing-0.stderr.gz": "9ceffb7310338057cfe71a4ae1e2c98d2c485d81cdef906532a801f457a38d64",
+    "docs/evidence/american-certification/qualification/timing-1.log.gz": "24f910713ef7a053d80de764853b1e6d32ae65da6f19b1407bf822ebb54a226d",
+    "docs/evidence/american-certification/qualification/timing-1.stderr.gz": "9ceffb7310338057cfe71a4ae1e2c98d2c485d81cdef906532a801f457a38d64",
+    "docs/evidence/american-certification/qualification/timing-2.log.gz": "28200a3d02dda3d94ee904e093ae645bc48229c0e4b23deb495647997c91c22c",
+    "docs/evidence/american-certification/qualification/timing-2.stderr.gz": "9ceffb7310338057cfe71a4ae1e2c98d2c485d81cdef906532a801f457a38d64",
+    "docs/evidence/american-certification/qualification/timing-3.log.gz": "41c77c405c9ef79eef8087a23c640dba8557d5f4f2ebe405dc1de0a888229c40",
+    "docs/evidence/american-certification/qualification/timing-3.stderr.gz": "9ceffb7310338057cfe71a4ae1e2c98d2c485d81cdef906532a801f457a38d64",
+    "docs/evidence/american-certification/qualification/timing-4.log.gz": "1dfd8035b589591cb1b14e3de6c11bb8cd86a035bb1ad6cd4bda7f2246f3a733",
+    "docs/evidence/american-certification/qualification/timing-4.stderr.gz": "9ceffb7310338057cfe71a4ae1e2c98d2c485d81cdef906532a801f457a38d64",
+    "docs/evidence/american-certification/qualification/timing-controls.log.gz": "908bbdb3d471448e7db1b7b18f23fd3f166970b7d66fbba4418d663b8acf8329",
+    "docs/evidence/american-certification/qualification/timing-summary.log.gz": "fd172e155f029182362cba9d5754dc3a8710a31070c43a813d95e4e1c2853c15",
+    "docs/evidence/american-certification/qualification/timing.json": "d2e0980d2bdfa55872c60e568b84fee7600344b8a99e229298c00069d0cf263d",
+    "docs/evidence/american-certification/qualification/timing_controls.py": "d05939f594459f80c22d2d4ddced60c0685a74ff0eab7b541621bfee462b2d87",
+    "docs/evidence/american-certification/reference-preliminary/cases.json": "c4fec487b88d1da3df8cec25ed67d008388d63990563482abf4ee9fddf7118b7",
+    "docs/evidence/american-certification/reference-preliminary/generator.py": "689f0055ad921d9e34b315a76fe7fb925720ad2a03436c120dc58c8c88c43fb3",
+    "docs/evidence/american-certification/reference-preliminary/manifest.json": "2298538c1743e093559bb917fa17b3dbf59f75e1a3185e800a365706e3a811f2",
+    "docs/evidence/american-certification/reference-preliminary/references.tsv": "8ab024932d6c5793fbcc345ed5ad61e432cc085bf57183a70218a77e53ccf223",
+    "docs/evidence/american-certification/reference-v1/cases.json": "c4fec487b88d1da3df8cec25ed67d008388d63990563482abf4ee9fddf7118b7",
+    "docs/evidence/american-certification/reference-v1/generator.py": "7aa149253b888358a3c0fe1eb47ff0e1a4f8c80a265bd4ffd38a52bfe83a00dd",
+    "docs/evidence/american-certification/reference-v1/manifest.json": "08518adef8e3311c95676b76b0984670a81e7eaa5ef6219defb8ddb3c753fee9",
+    "docs/evidence/american-certification/reference-v1/references.tsv": "74684a5e3953982fddbe83ce8d552ea935177ae165792cf082824526a281938b",
+    "docs/evidence/american-certification/reference-v2/cases.json": "0f6ef07560e016329ea9fefc9d2185ac530e115db9e5b972da9d0f22cd0e30ba",
+    "docs/evidence/american-certification/reference-v2/manifest.json": "8caa05393b1fcb17423916a502c50aedb8882c184cf9216671142e33552ddf37",
+    "docs/evidence/american-certification/reference-v2/references.tsv": "e747c587a35ea43c7ce8560e0c28b0db68f0cfa3136f584169caabec16f7ab00",
+    "docs/evidence/american-forward-optimization/reference-v1/references.json": "03fc22609b1fef1afa89d323aac296493a573fdae551c811a9a2b4da4d192468",
+    "docs/evidence/american-forward-optimization/reference-v1/references.tsv": "fceefa5f541437271ee2a0e7386219b74ba18a8070d69d4423ddb986e4e95116",
+    "docs/evidence/american-greeks/canonical-addendum.md": "f3f1b3c8dd8434c78a94a3c666fc0161748b095779201490b36fb915e1e935a7",
+    "docs/evidence/american-greeks/canonical-v1.json": "68e9abbaa02a16593897f417958816d971bb9e3fe78a553d926f8c1a73c2a26e",
+    "docs/evidence/american-greeks/cases-v1.json": "72d1bde5c5a5ee67e6575de5be2f5036cd4eff511d26ca01e6ba649eefaf8041",
+    "docs/evidence/american-greeks/cost-protocol.md": "87098d79569c92b90fe52d4cd644cdc746747d632fb833ddc371732ee48a5165",
+    "docs/evidence/american-greeks/frozen.json": "70abf1a66f3d818f8542353023dfeaa3e8342fcccdfd01ba0abd7dbaa9d22619",
+    "docs/evidence/american-greeks/protocol-addendum.md": "f1a6c7c6366aa379153e1f15d8b8fc885abb03e8b20b5d402f8394267f146d68",
+    "docs/evidence/american-greeks/protocol.md": "18487dcd288603ff63a73c0f30a4f55403b1213012ebc3c6e46825e1b2190e60",
+    "docs/evidence/american-greeks/qualification-raw.tar.gz": "e2082a47706835ee5b5aaebc47f9951dc1d102f0cef4856b8f984621658823ec",
+    "docs/evidence/american-greeks/qualification.json": "80e94c3ea5ba7db54aada281588da0e973b51e333c6d96d411c7e7e91c985128",
+    "docs/evidence/american-greeks/reference-provenance.json": "5ac01bfecdd9fc102e24dffc5c109ecee7c3c5147e88d5aa07c1b428233c57f8",
+    "docs/evidence/american-greeks/reference-raw.tar.gz": "5e6515bb173a86be630ecd839eae89979e176f257dd42b74e27e55661eed86b9",
+    "docs/evidence/american-greeks/reference-reproduction.tar.gz": "a4b409a42b6c187d321fef3620f9b837706330f149acbddc3a9c0c7e50eb4ffa",
+    "docs/evidence/american-greeks/references-v1.json": "6caa762746d4d801ba148cb5eee858c1ff31df6b4dd2f12004ce47f057cfa5f1",
+    "docs/evidence/american-iv/negative-yield/manifest.json": "0cfc2f161dd60e9ee7466517dde4850397a4b8addcbeeaf1555c44ca49c05d69",
+    "docs/evidence/american-iv/negative-yield/references.json": "ad705ff875c51acb4fd281a7df13bc0fe0a2099a20697971d41ed9e1037c83d3",
+    "docs/evidence/american-iv/negative-yield/references.tsv": "127ebcd1b4cbec5669f57cd7fe545c18f769a536320466a1db1b0a945293216d",
+    "docs/evidence/american-iv/protocol.md": "fcce1fa88195f47c0301cf3f47f63d59a44d50891725d274a957db14a2a32d2d",
+    "docs/evidence/american-iv/qualification/attempt-bytecode-dll.log": "bcae29d0fd21929d8896b961f5fea855eb58f717b3d0a2eefc88106213ba6930",
+    "docs/evidence/american-iv/qualification/campaign-summary.json": "953e2746d12a005f9373676de5011eda324ace7f726eedc63683e3d237b82f3f",
+    "docs/evidence/american-iv/qualification/control-backtrace.log": "5552748c6709fbe0423411ffe431521458593b4e3dc34d5c28ad37ebd4713bfd",
+    "docs/evidence/american-iv/qualification/development.json": "cc375aa1908fad539ce37e3944a66ea8fd7eace629f7abb6e954cf69aa58f690",
+    "docs/evidence/american-iv/qualification/development.log": "f4ee89874a60f59a317fe776521981f983d527abdb9dbb40a50ca7da86452ac2",
+    "docs/evidence/american-iv/qualification/final-focused.json": "26c36c5b626d4506cc61a635b6ef66f22e2e491360aabe9e31d13aafa491556c",
+    "docs/evidence/american-iv/qualification/final-focused.log": "190cd9123c49eb027f7010bdbcb7e7bcfe9081aeff0b80839683ff8f581c56f0",
+    "docs/evidence/american-iv/qualification/finish-validation.py": "1a49706bdb0c0c83bc0c0aab8ee8b44bbbd66e041a49b73c548a06ad39654053",
+    "docs/evidence/american-iv/qualification/finish.json": "cd791b051d390d633cfa85b2d02bdf77652f98955ad4a665945ef8987474b0c5",
+    "docs/evidence/american-iv/qualification/focused-final.log": "11bc87bb8a20207f4ede80d784f17074c9e69a6a3ede975b1ff8f913b6e7bb0f",
+    "docs/evidence/american-iv/qualification/format.log": "19909a690a42ee41306526ab3589650ca2ebc2244247cbc42131d7455e9a0026",
+    "docs/evidence/american-iv/qualification/initial-evidence-format-failure.log": "60182fc91608130a752c13f4a62467dd92df2984881255271cacf984011fef4c",
+    "docs/evidence/american-iv/qualification/installed-bytecode.log": "4ae94423e22e76967f7650d03c6c749a7a7c3f518c92b36d9cf2a5687a14f5bd",
+    "docs/evidence/american-iv/qualification/installed-hashes.json": "149198eb104638c29f8ce58aec9af2ead8b67c584481fb7536aaeabf67db8188",
+    "docs/evidence/american-iv/qualification/installed-native.log": "4ae94423e22e76967f7650d03c6c749a7a7c3f518c92b36d9cf2a5687a14f5bd",
+    "docs/evidence/american-iv/qualification/installed-summary.log": "b7081d86b652b1d70ae7741d1c8fb2c4b3e5055f71be6e95b777febfa1865a98",
+    "docs/evidence/american-iv/qualification/installed.json": "e95f6b850ec01b6f3faaa1146ef5846470ba6342224dd1cde4a004e3f4fc0cef",
+    "docs/evidence/american-iv/qualification/manifest.json": "adaff62bc710f5b9802238222ff9f215c6cc759354d7a3a07c3874c7f99587a1",
+    "docs/evidence/american-iv/qualification/measure.py": "9f3b73b314e1ed12490d334b42ee5ae97de6c3411d954f6dd6eebce4de5b058c",
+    "docs/evidence/american-iv/qualification/mutate.py": "c0e172b18b5ed49c75d34140469b47d20025eee7f52ed39c9f4ed2525ae9bd68",
+    "docs/evidence/american-iv/qualification/mutate_followup.py": "f5d44cf2837e59b2d189929a73d76b67956ef65d5f97d510a969827f1001e473",
+    "docs/evidence/american-iv/qualification/mutation-followup-cancelled.json": "9d8870f1aefb2ad77f101c2b1fc404320e6f42331cd16c1ab246ebf0d48f309a",
+    "docs/evidence/american-iv/qualification/mutation-followup-cancelled.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "docs/evidence/american-iv/qualification/mutation-followup.json": "26095e20578ed38eec9bab3c970734da6c143098a6f7eef821437a695d1b744f",
+    "docs/evidence/american-iv/qualification/mutation-followup.log": "edcde778834aec5cb38ecfc72330a1b27e4ee51626d51e78e86360b9637815cb",
+    "docs/evidence/american-iv/qualification/mutation-initial.json": "1a1fffcce8545c3fe17045691be032d59269b0e7b7c76dc3283e16d98a29f1f3",
+    "docs/evidence/american-iv/qualification/mutation-initial.log": "10f86917fcc706e7f5282ddc9f661ebb99331fd654f35459789642c7e48fc59b",
+    "docs/evidence/american-iv/qualification/mutations.json": "7621f68d85ca362b3a04a66ec0dd95e09a7fa739ee919f001097a7c385777a5b",
+    "docs/evidence/american-iv/qualification/mutations.log": "0e52b4698f0b3efbe0dd528cbbdb49f9201c72bff77e4871a20186bb7852e347",
+    "docs/evidence/american-iv/qualification/negative-yield-development.log": "e840c313238022d8481e49d076ceb523d9c6f15608ed4da210172e8fd5bbafed",
+    "docs/evidence/american-iv/qualification/negative-yield-format.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "docs/evidence/american-iv/qualification/negative-yield-installed-bytecode.log": "097ba2fb8c1db9a34d05e0b3a7a8e5551af79a2d6676f311a4deb1b4e557bd77",
+    "docs/evidence/american-iv/qualification/negative-yield-installed-native.log": "097ba2fb8c1db9a34d05e0b3a7a8e5551af79a2d6676f311a4deb1b4e557bd77",
+    "docs/evidence/american-iv/qualification/negative-yield-installed.json": "2b193b85a85017248ad9927afc523fa63509e20b67539db49a9865ad24ed2a14",
+    "docs/evidence/american-iv/qualification/negative-yield-release.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "docs/evidence/american-iv/qualification/negative_yield_installed.py": "855aead8b9d4c0a739e65876d20d11a5830b7f2286b378fb2026cb06777d5b85",
+    "docs/evidence/american-iv/qualification/primary-native.log": "ce75b6d800b2ae6cdfba66ae9f4bc526b5807b1f9180599f4d17acae81964b5e",
+    "docs/evidence/american-iv/qualification/qualify_installed.py": "76051758951f7cb60c7dbc6f322006b4b81b7d4b5e5f5275600fb89dcd3d4d4f",
+    "docs/evidence/american-iv/qualification/refined-native.log": "1e9479fdcdcc7776990260f62dd809e2dd196449439368b1ba1d1cc10e4c5344",
+    "docs/evidence/american-iv/qualification/refined-native2.log": "f9925dbbf0cd125dad3af3144bb4231c46f81a5eaa5089d9fbb38bef739cced3",
+    "docs/evidence/american-iv/qualification/refined-native3.log": "8bdc5737860b490c46f2039894fe5bbfddb8a06e1d580dd5a7003ebd6453d074",
+    "docs/evidence/american-iv/qualification/release-build.json": "f578387eb5bd12442a319c9c642f06869cdd520497f4f33d577dc318bcf53df6",
+    "docs/evidence/american-iv/qualification/release-build.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "docs/evidence/american-iv/qualification/release.json": "069ad9d4809a63c2213bbca367d9b04d198dd1c41b0fddf363196c8ecfb67949",
+    "docs/evidence/american-iv/qualification/release.log": "5983903a295886c88aee9bdac783dce7985790aa326a95bf6014c3cdfb29bad7",
+    "docs/evidence/american-iv/qualification/source-build.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "docs/evidence/american-iv/qualification/source.json": "2dca658e52ef141faca14d37c92841bb22d6225854569c579dd26532912cf47c",
+    "docs/evidence/american-iv/qualification/summary.json": "59d5263073311214be3af0d7f3876c510ae33a41cdad47b293c999821c95f189",
+    "docs/evidence/american-iv/qualification/tight-bytecode.log": "4ae94423e22e76967f7650d03c6c749a7a7c3f518c92b36d9cf2a5687a14f5bd",
+    "docs/evidence/american-iv/qualification/tight-native.log": "4ae94423e22e76967f7650d03c6c749a7a7c3f518c92b36d9cf2a5687a14f5bd",
+    "docs/evidence/american-iv/qualification/timing-0.log": "ad55aff90a97613db7b4d2baedf8b5c5d5836e23c59a41fd371de437d46bfa06",
+    "docs/evidence/american-iv/qualification/timing-0.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "docs/evidence/american-iv/qualification/timing-1.log": "1335e968bf26384f0d5115674b20cdb549c8c6997372e2c352bef2102715dba1",
+    "docs/evidence/american-iv/qualification/timing-1.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "docs/evidence/american-iv/qualification/timing-2.log": "c65089f05c2322e26b4cab08961d87f3d964020a418c06684865f54429aff6ac",
+    "docs/evidence/american-iv/qualification/timing-2.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "docs/evidence/american-iv/qualification/timing-3.log": "dc6fceffb5326508e051abd40708fd198fae61abbf9ccda1fe3923c606041d3a",
+    "docs/evidence/american-iv/qualification/timing-3.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "docs/evidence/american-iv/qualification/timing-4.log": "c89873ad6d9d14817fdb51bc32cbe054ba73d90fd187ef7fcba16c961b8e3cab",
+    "docs/evidence/american-iv/qualification/timing-4.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "docs/evidence/american-iv/qualification/timing-controls.log": "47c6e15f01492ef7ecc9fe44e35241d26b963bd0cf7f26d41ccd44b38a39bcb6",
+    "docs/evidence/american-iv/qualification/timing-summary.log": "cb02b705ff4257bd471af4df60713dab2451e67912e0bfa3e8fdf0e714e92351",
+    "docs/evidence/american-iv/qualification/timing.json": "41c8254cc448460c9565dabbbaf9372d25ad0f38912bb1244ef0e7d70f88ccc0",
+    "docs/evidence/american-iv/qualification/timing_controls.py": "7bc192574921c34a861a8b4e3a1284f907331a66e1c8f65a220a702b09ad9ec7",
+    "docs/evidence/american-iv/qualification/validate.py": "46495ad905c5e49d9d4997496af93d490cb96d36ded20a1d85ebb71cf689fb48",
+    "docs/evidence/american-iv/reference-build.json": "0c9297dd38d0f66b8f2bf59ef0abfaeb77c44ba7b5f66986bdb060baddd1e4dc",
+    "docs/evidence/american-iv/reference-v1/american-put-lattice-1024.input": "4042eef66d53d23faa8cd41998dc87eccc5e966fd617945a6ed9b1bfde8d64be",
+    "docs/evidence/american-iv/reference-v1/american-put-lattice-1024.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "docs/evidence/american-iv/reference-v1/american-put-lattice-1024.stdout": "ca6579c3cbe954bcf2a9e8a6dffb3b5aa46a80e0f6b1aa56785089609976fc19",
+    "docs/evidence/american-iv/reference-v1/american-put-lattice-2048.input": "9e20f64ac122017dc96093cae1f8183ba50ee3b68c70ec7044e7ee111f920714",
+    "docs/evidence/american-iv/reference-v1/american-put-lattice-2048.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "docs/evidence/american-iv/reference-v1/american-put-lattice-2048.stdout": "b40cd2ac05da4a5adb4e62f822496f1e17eb97dac14a16727bce518084a91f3e",
+    "docs/evidence/american-iv/reference-v1/american-put-lattice-4096.input": "a05aac4549984d7c8492748abcf1e17c713b9898ef2d446166f51cd9a293ab0b",
+    "docs/evidence/american-iv/reference-v1/american-put-lattice-4096.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "docs/evidence/american-iv/reference-v1/american-put-lattice-4096.stdout": "39de2d9f7b1f3beef3cdeefd932a452205d454fcbf065a3a12bd690a03c9ca46",
+    "docs/evidence/american-iv/reference-v1/american-put-quantlib-1024.input": "4042eef66d53d23faa8cd41998dc87eccc5e966fd617945a6ed9b1bfde8d64be",
+    "docs/evidence/american-iv/reference-v1/american-put-quantlib-1024.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "docs/evidence/american-iv/reference-v1/american-put-quantlib-1024.stdout": "e7671f533acd3880f24ee3aada11d3bf440576a76efee08b68f2bfdb4135ef20",
+    "docs/evidence/american-iv/reference-v1/american-put-quantlib-256.input": "dc4c2f60d83706346da1b0c7e8b1339b232037f0a321a3f73a0a6f3ca9bfd8fe",
+    "docs/evidence/american-iv/reference-v1/american-put-quantlib-256.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "docs/evidence/american-iv/reference-v1/american-put-quantlib-256.stdout": "998ccc4d6ba8f8e1983100140b527e462ec902079d33643eb7d109d88ad5da94",
+    "docs/evidence/american-iv/reference-v1/american-put-quantlib-512.input": "f4eeee43f14832fff3d083af3e108ab985618266a8a0e4a64670d07453e19c3a",
+    "docs/evidence/american-iv/reference-v1/american-put-quantlib-512.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "docs/evidence/american-iv/reference-v1/american-put-quantlib-512.stdout": "0f74fceb9a1865a65d1bf88f75f97f4e6e431510a0c0753c7fca789961fa67bb",
+    "docs/evidence/american-iv/reference-v1/american-put-quote.input": "9c98eab90384c6b4ae4fd5eeb83e4c0eced36c26d6bd422c05f43001e64544e7",
+    "docs/evidence/american-iv/reference-v1/american-put-quote.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "docs/evidence/american-iv/reference-v1/american-put-quote.stdout": "07aad1286289a0d4edfc57ed9398dc867d00adcf3aef79b07a0005fd1d3b6684",
+    "docs/evidence/american-iv/reference-v1/bermudan-put-lattice-1024.input": "d595e39f95b121016a60fdab27abadf4fb0bf49500073818c90c327be2352dc1",
+    "docs/evidence/american-iv/reference-v1/bermudan-put-lattice-1024.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "docs/evidence/american-iv/reference-v1/bermudan-put-lattice-1024.stdout": "a5b00e4c7135839c6ce6521fa236a3cad81fbae5f954584518feb9893ea18aa6",
+    "docs/evidence/american-iv/reference-v1/bermudan-put-lattice-2048.input": "582f69a16e82b7d2d2254e016f603805d2aa393a6bf3a453bc7c3c78a9ea514e",
+    "docs/evidence/american-iv/reference-v1/bermudan-put-lattice-2048.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "docs/evidence/american-iv/reference-v1/bermudan-put-lattice-2048.stdout": "a3cc4c5648e7e075b4dd8a5c2c354f73c2c5c1ed3f8d12982e0e2ba3baff30a9",
+    "docs/evidence/american-iv/reference-v1/bermudan-put-lattice-4096.input": "91cdf403e16730858657fd9a4bfba5df91fa1e3432a00cd0594c16b7ec0b336f",
+    "docs/evidence/american-iv/reference-v1/bermudan-put-lattice-4096.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "docs/evidence/american-iv/reference-v1/bermudan-put-lattice-4096.stdout": "877ec448e5a883f6c4523c6559e33e1300434c4113623998a3ea4cee23e6e1db",
+    "docs/evidence/american-iv/reference-v1/bermudan-put-quantlib-1024.input": "d595e39f95b121016a60fdab27abadf4fb0bf49500073818c90c327be2352dc1",
+    "docs/evidence/american-iv/reference-v1/bermudan-put-quantlib-1024.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "docs/evidence/american-iv/reference-v1/bermudan-put-quantlib-1024.stdout": "36cc40b238ef7a2bc1ef264598241e979cf4b17091a7d2e9fe8e4c9d47e8454b",
+    "docs/evidence/american-iv/reference-v1/bermudan-put-quantlib-256.input": "1a86ea0d4c681796821962a9cb3b7e467511ee3f7ecdc609fc5119142dd188f5",
+    "docs/evidence/american-iv/reference-v1/bermudan-put-quantlib-256.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "docs/evidence/american-iv/reference-v1/bermudan-put-quantlib-256.stdout": "534c2a545e66681911b420fcafba5b0b3e4664fdebf1bdc490fdac686f31439c",
+    "docs/evidence/american-iv/reference-v1/bermudan-put-quantlib-512.input": "3ffcd1f5f0938a3c581088b37d18c7712382f0aed273fbc50ab5cc520d27b077",
+    "docs/evidence/american-iv/reference-v1/bermudan-put-quantlib-512.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "docs/evidence/american-iv/reference-v1/bermudan-put-quantlib-512.stdout": "eefa00a0ee1d512d41b4bc4112376127ad7312832facc352a143cc430e80f8c5",
+    "docs/evidence/american-iv/reference-v1/bermudan-put-quote.input": "29b63b0691a14dc0c240e95519da207095f715f687ecb7ab4768a961590c1037",
+    "docs/evidence/american-iv/reference-v1/bermudan-put-quote.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "docs/evidence/american-iv/reference-v1/bermudan-put-quote.stdout": "94d67322cd44115a2bee11ea99f082cb57cf0d55bb6a55b30bc2a2fd59cc9171",
+    "docs/evidence/american-iv/reference-v1/delayed-put-lattice-1024.input": "92a3f5843bd26c2c6131274225f4a7821d5d0bdf54a2cf3ff5732964db4dc333",
+    "docs/evidence/american-iv/reference-v1/delayed-put-lattice-1024.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "docs/evidence/american-iv/reference-v1/delayed-put-lattice-1024.stdout": "b13eda06da95225c73112da49734897f642e5fb2367a31ab549b651834851011",
+    "docs/evidence/american-iv/reference-v1/delayed-put-lattice-2048.input": "e2b2934b09316cb7240d26cda114a2a1a6d9fded4fdc93b061610d2598cc9c50",
+    "docs/evidence/american-iv/reference-v1/delayed-put-lattice-2048.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "docs/evidence/american-iv/reference-v1/delayed-put-lattice-2048.stdout": "9513ad2b3acde67fd9271cc5d53d9a884aec4c00d30be2f8b18f230c1b7e4df8",
+    "docs/evidence/american-iv/reference-v1/delayed-put-lattice-4096.input": "67e7b7c72ed738d05abbab89d8dcc42785a96151adbfe5d5cb01c53ef4a512f4",
+    "docs/evidence/american-iv/reference-v1/delayed-put-lattice-4096.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "docs/evidence/american-iv/reference-v1/delayed-put-lattice-4096.stdout": "b402cc0c853cac39ac0c2f46c30f5866a04ce94c5601e029cb2c9eefe6d72cce",
+    "docs/evidence/american-iv/reference-v1/delayed-put-quantlib-1024.input": "92a3f5843bd26c2c6131274225f4a7821d5d0bdf54a2cf3ff5732964db4dc333",
+    "docs/evidence/american-iv/reference-v1/delayed-put-quantlib-1024.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "docs/evidence/american-iv/reference-v1/delayed-put-quantlib-1024.stdout": "189009a71c000a53337ac5b26c1f0417a1b160b337586bbf0334acd47339ef8d",
+    "docs/evidence/american-iv/reference-v1/delayed-put-quantlib-256.input": "0c87abe4f4e4e566011943f3cfb196dfc20758f87cac749f6fd6298ca2f4c03c",
+    "docs/evidence/american-iv/reference-v1/delayed-put-quantlib-256.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "docs/evidence/american-iv/reference-v1/delayed-put-quantlib-256.stdout": "d2fd03576e7d81d21ea5b6ea4338bb6ce7b1f858298f1a5d4b5a958ca1d05f64",
+    "docs/evidence/american-iv/reference-v1/delayed-put-quantlib-512.input": "831d120adc06042d95cd068de66c2e9f48a6aab6590897176acdc44fad36d3a2",
+    "docs/evidence/american-iv/reference-v1/delayed-put-quantlib-512.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "docs/evidence/american-iv/reference-v1/delayed-put-quantlib-512.stdout": "f93da3923eccfb6aea44c4af33703aa5929188c566b25fdbb64bb75eb3274b83",
+    "docs/evidence/american-iv/reference-v1/delayed-put-quote.input": "b60f066885c99324b64a52cc8d9814ac6c55fbfeb3e251e0bfebcddcd94ac6c1",
+    "docs/evidence/american-iv/reference-v1/delayed-put-quote.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "docs/evidence/american-iv/reference-v1/delayed-put-quote.stdout": "10ec872cfe1ce33df2ff3281266b987c512116c811fc82ff613e067462bcede2",
+    "docs/evidence/american-iv/reference-v1/manifest.json": "d0375039960ca4dd731e8bdf0e2e0fdb36d59025cc9a255dff604bbc3fcafdac",
+    "docs/evidence/american-iv/reference-v1/negative-rate-put-lattice-1024.input": "ccc76ee7f24399803053682e86d6a9b6d06c670fdfe02a33fad330762d0c97b4",
+    "docs/evidence/american-iv/reference-v1/negative-rate-put-lattice-1024.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "docs/evidence/american-iv/reference-v1/negative-rate-put-lattice-1024.stdout": "d3fd57305d3c5bcf47ae82801d2b81a782a4a9b8901c37d974e3521f0c74f44d",
+    "docs/evidence/american-iv/reference-v1/negative-rate-put-lattice-2048.input": "2091cf7f4a41634419fe17eaaba6ba1739207dac040d960e3e665e6782ae70e7",
+    "docs/evidence/american-iv/reference-v1/negative-rate-put-lattice-2048.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "docs/evidence/american-iv/reference-v1/negative-rate-put-lattice-2048.stdout": "00a7704036e8fc6004836f29417ee9e1d6613b7dc95053a7848e519eb926ad2a",
+    "docs/evidence/american-iv/reference-v1/negative-rate-put-lattice-4096.input": "ccf0067fc0877c7acddf544ef370269c677952a13aa433653a0d5c8bbe47b2eb",
+    "docs/evidence/american-iv/reference-v1/negative-rate-put-lattice-4096.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "docs/evidence/american-iv/reference-v1/negative-rate-put-lattice-4096.stdout": "22d282658cca6fa1613043c725cc0906e8d75ba58a0828869c87e7c10d8bad2c",
+    "docs/evidence/american-iv/reference-v1/negative-rate-put-quantlib-1024.input": "ccc76ee7f24399803053682e86d6a9b6d06c670fdfe02a33fad330762d0c97b4",
+    "docs/evidence/american-iv/reference-v1/negative-rate-put-quantlib-1024.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "docs/evidence/american-iv/reference-v1/negative-rate-put-quantlib-1024.stdout": "2b942eb5cb36524718ae49541eb9f16f480f6ce136d2a5d24a1d24b98df816e5",
+    "docs/evidence/american-iv/reference-v1/negative-rate-put-quantlib-256.input": "fb204f04b85030da5079e2a7a876f35d8a04708e596da489640a7e51c6f03478",
+    "docs/evidence/american-iv/reference-v1/negative-rate-put-quantlib-256.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "docs/evidence/american-iv/reference-v1/negative-rate-put-quantlib-256.stdout": "d4c1f20950993f54c5ec2ae1380926be87860dac123d005c1dff43f3db1311d0",
+    "docs/evidence/american-iv/reference-v1/negative-rate-put-quantlib-512.input": "67d9d502e7550e4678f09b4c5e3c77e8b0293ba15e4f3762850bb932641d4aab",
+    "docs/evidence/american-iv/reference-v1/negative-rate-put-quantlib-512.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "docs/evidence/american-iv/reference-v1/negative-rate-put-quantlib-512.stdout": "7c23cccf3fdfd42ed1f8a564e63d45d5e405fd7ef94fafe6d6ff25eabee99f99",
+    "docs/evidence/american-iv/reference-v1/negative-rate-put-quote.input": "1e5e74c4e67577e5f0b774ff6c4ade58a6f179be2844ad1a43102c9d5f51c81c",
+    "docs/evidence/american-iv/reference-v1/negative-rate-put-quote.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "docs/evidence/american-iv/reference-v1/negative-rate-put-quote.stdout": "2543fbe2bd43282e3b873ee83968328ec25e9e8473bae6d6634b14fd32b24b26",
+    "docs/evidence/american-iv/reference-v1/references.json": "fa65917525b8635a3243cc8e45ce96645d80f39b05a5025c59ae982964e0d35a",
+    "docs/evidence/american-iv/references.tsv": "b09432a620cf81c15617b5f25b1a1cd3190cae206f0d9ad55d2fd9aeb8079498",
+    "docs/evidence/american-iv/refinement-addendum.md": "2d6be9478ace4e7cd219e2464ac14ac7b8d3ab2ee5a45f4107483a8b0e228c06",
+    "docs/evidence/american-piecewise/cases-v1.json": "8f6c74ecac613ee2083fe84c950f1bb1dd241cc2e849bba5ba5d995e21db1c60",
+    "docs/evidence/american-piecewise/protocol.md": "219520c5092348e11ab0b7e000b3e09973749faf4bd816e33a363a52ad725fbb",
+    "docs/evidence/american-piecewise/qualification-raw.tar.gz": "2d55e0ebf33704bf6cd06f3e0f8c9ff82162f0c03746d3baf965539f89e37db6",
+    "docs/evidence/american-piecewise/qualification.json": "4f1b78cad53cb1e357444667438df53c1926797708031e283cbdb3979b46c02b",
+    "docs/evidence/american-piecewise/reference-controls.json": "a0afe8689f8f5f42e06c9a02bac84361ef086f1c84d4add20fad264af4f4400f",
+    "docs/evidence/american-piecewise/reference-provenance.json": "f709592bf605140a647a85805f66f7ef33c121d7826d38eeff4fd306d29d5891",
+    "docs/evidence/american-piecewise/reference-raw.tar.gz": "c886a1218400d4cf088e7a6349c596009ffe77e134e5e5b1c1e1b749220baaab",
+    "docs/evidence/american-piecewise/reference-reproduction.tar.gz": "4d6b8c18f53a2a0bfdbb4f57175a2e5325d8315829c00b53bdb520bac11638c6",
+    "docs/evidence/american-piecewise/references-v1.json": "3be4ef717ab00933ce691964e0061eed13cc8b1698227379c2c32c02c31f72f0",
+    "docs/evidence/american-references/build.json": "ff36d6ff72503331bd33493687c1ec51fc63ef8505b40376e255f66118fc7fc6",
+    "docs/evidence/american-references/cases-v1.json": "8f7c6661a03ff81efc8f8c1721df3cc648c07112edeedcfc76a9bfcf299952a9",
+    "docs/evidence/american-references/lattice-input.txt": "3d6fd0db5bbbced9b113c9141412d8b2ac27e9c14ed980ba4a79854ed80722e1",
+    "docs/evidence/american-references/lattice.tsv": "72e1184d93e795a883779775c6a723d8043e8bbae513515492bc9a70dc90d904",
+    "docs/evidence/american-references/lattice.tsv.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "docs/evidence/american-references/manifest.json": "9b022a5ff1a39db96b296552250f08fc567d6e8e43f9071163fe69b9a95cd45c",
+    "docs/evidence/american-references/protocol.md": "4af08af35a4bdcf0d75005ca89c671f2e093927990493f87ad004ba09451a341",
+    "docs/evidence/american-references/quantlib-input.txt": "75c921fdf39fd861aa6130257cfee7b21c4289a2bcdc09a1cf03f00650100808",
+    "docs/evidence/american-references/quantlib.tsv": "76c964c15ffc45aaec2320b582a65c4d41f6fc5811218b46d10108b760aba715",
+    "docs/evidence/american-references/quantlib.tsv.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "docs/evidence/american-references/references-v1.json": "af880315da85bb9a8e7bf0d862924c37ff9fdc780086b2e7bd76a5540f8d8f72",
+    "docs/evidence/bermudan/allocation-profile.json": "a88c75663f6d41ddc287b43dfa0769e908dd4c5274b9bbac69d4a9abf42c9188",
+    "docs/evidence/bermudan/arithmetic.json": "78bbd210e548f9fdcd8d14634acd7c1323b215d14b0c0a96bbede2964038c770",
+    "docs/evidence/bermudan/boundary-mutation.log.gz": "446713edf83cc93e4cc893099092854d376858483af425798fed32a8126e6823",
+    "docs/evidence/bermudan/build.json": "05af5f4ac6e71c15b29bd0cc9f801511d4f8e288a949da8647635977ec94604f",
+    "docs/evidence/bermudan/bytecode-controls.log.gz": "7158fd61079909eb05bb2cfed9effde9f9c0d4e9dbd3c59550761269358634a5",
+    "docs/evidence/bermudan/canonical-comparisons.json": "fe279ffed5cc6102491709c3b20742397b5173c2698bfd9b898ee8e143c58ebc",
+    "docs/evidence/bermudan/cases-v1.json": "7e9c1e20f837d9a09fae075c0246ba75a8145137b77ab0930326e25a11e4e33d",
+    "docs/evidence/bermudan/compatibility.json": "070333f7ab3ded0727d21c2985ed82e12cdfa8d5dad3c5ee8f7197331a19a045",
+    "docs/evidence/bermudan/installed-example.json": "45fa01927500cc8ffa2699c6ec31081472b68123f4680a8433091f000078681f",
+    "docs/evidence/bermudan/manifest.json": "42f44ce33f4fa90ed14a7c6a945a94c828fb4f0f24d7b712b1a9430dc0289077",
+    "docs/evidence/bermudan/mutations.log.gz": "ad278c2abbd1ec94e453c830f4fe8fb397cd20d084da20aeb169314fc65b12d7",
+    "docs/evidence/bermudan/performance-protocol.md": "38b71c039b7cab55f882bd8e9e012517df7e5c6a1568bb2b482231ea9ac98871",
+    "docs/evidence/bermudan/performance/0-baseline-cash.resources.json": "4ff0a6919c9e181c8d80632d771444ba3309f6f528c01bceb3252d0d442fb242",
+    "docs/evidence/bermudan/performance/0-baseline-cash.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "docs/evidence/bermudan/performance/0-baseline-cash.stdout": "fa33d61a907d8a79f066a119321e44481f234fb3136702c2d71c799f6ed68486",
+    "docs/evidence/bermudan/performance/0-baseline-none.resources.json": "cc8b1cba0516265a4d8c1cc8f0bb3001838750a719796777303d6f0dee9f8002",
+    "docs/evidence/bermudan/performance/0-baseline-none.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "docs/evidence/bermudan/performance/0-baseline-none.stdout": "488fe19efbf68fe1f506851b2742907d7545a5110a3c4d0a6912462421df18f0",
+    "docs/evidence/bermudan/performance/0-bermudan-cash.resources.json": "e9a6cd27d887ad0203afbc9cc93501cad17b76a666d0c7cc40c4ae9bbf2eccc9",
+    "docs/evidence/bermudan/performance/0-bermudan-cash.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "docs/evidence/bermudan/performance/0-bermudan-cash.stdout": "da52325999ac2a9ffed1af5d588f584fd3454b423a13c1f54c8a44ef7a93ba54",
+    "docs/evidence/bermudan/performance/0-bermudan-none.resources.json": "44b81e120360d0eedef8bef14fe11d3873a7b629f95c5be1b9527c77f945bfee",
+    "docs/evidence/bermudan/performance/0-bermudan-none.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "docs/evidence/bermudan/performance/0-bermudan-none.stdout": "6032967fee0d6d6abae424adbcbc8b240abf2fd8662b277f5812042bd45f6891",
+    "docs/evidence/bermudan/performance/0-candidate-cash.resources.json": "4af479ae9ddb3642d53aa1bb63fa534a60175bf37f1d0cac7eb714c35ce12232",
+    "docs/evidence/bermudan/performance/0-candidate-cash.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "docs/evidence/bermudan/performance/0-candidate-cash.stdout": "c0a3109a11a65be5c135125a8e04a0698227972c40fe1a987017ece3c51d538e",
+    "docs/evidence/bermudan/performance/0-candidate-none.resources.json": "22c572f2af32141df40d70dcda693bde58e9345124f2e0ae1993679f687087c3",
+    "docs/evidence/bermudan/performance/0-candidate-none.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "docs/evidence/bermudan/performance/0-candidate-none.stdout": "b901d85838c010797f3fbacba1e35b44935380f41ee0033bb87675e631ff3d76",
+    "docs/evidence/bermudan/performance/1-baseline-cash.resources.json": "e807d758dee228b1c87fa0dbf565cd8803654d53dcd097f0a73f9af4286cfcd7",
+    "docs/evidence/bermudan/performance/1-baseline-cash.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "docs/evidence/bermudan/performance/1-baseline-cash.stdout": "31e172fe755195707a786e68c3d1a9cc9ac34b5a44aa4953d7ea70d40f36d55e",
+    "docs/evidence/bermudan/performance/1-baseline-none.resources.json": "d7a5e55268d95192aa5e02b86c8173fdba3c425d50f895fec87599276bab7c29",
+    "docs/evidence/bermudan/performance/1-baseline-none.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "docs/evidence/bermudan/performance/1-baseline-none.stdout": "c9dc0a3239e6d9dccd627f4f8b3b01e5a7ff5835a4cddc501614a51fab818480",
+    "docs/evidence/bermudan/performance/1-bermudan-cash.resources.json": "f0783c6abf88c9995bba7b4a5c3339c8cbc5aecfdff273ad532d819dbcb6d955",
+    "docs/evidence/bermudan/performance/1-bermudan-cash.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "docs/evidence/bermudan/performance/1-bermudan-cash.stdout": "fa15a7c8e0b487df2882693e566c3ed4f922d719069184976314487c4270181e",
+    "docs/evidence/bermudan/performance/1-bermudan-none.resources.json": "d5a787de613ee80a18b0ee215503f25cd946093289df4e25ac8cfb55047712eb",
+    "docs/evidence/bermudan/performance/1-bermudan-none.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "docs/evidence/bermudan/performance/1-bermudan-none.stdout": "941f75d1adaec9d005df834350d79db5518fb6adb387ee9bd575575fef9fb9b9",
+    "docs/evidence/bermudan/performance/1-candidate-cash.resources.json": "76b82116e8f79cf2169c27b74201236f681e1ac2d09a936f27a8af67b74c03c7",
+    "docs/evidence/bermudan/performance/1-candidate-cash.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "docs/evidence/bermudan/performance/1-candidate-cash.stdout": "79462d827750ddd91205e88e725064eebd060511a95b894bdd3c702ce72c3e8d",
+    "docs/evidence/bermudan/performance/1-candidate-none.resources.json": "f3f5ad5ca9cc7dce8e98e49f406aa3d86d012f75eaef0307d95788ff46f01c69",
+    "docs/evidence/bermudan/performance/1-candidate-none.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "docs/evidence/bermudan/performance/1-candidate-none.stdout": "dbf1806658c56a9276f9a48776efc504560270df93bfcc98d835d069851c3b41",
+    "docs/evidence/bermudan/performance/2-baseline-cash.resources.json": "a3c877cade408c26816ee72d14eb0eae2aa294786ed1b7d9d042d59cce7ec2dc",
+    "docs/evidence/bermudan/performance/2-baseline-cash.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "docs/evidence/bermudan/performance/2-baseline-cash.stdout": "85c5af5b62b460996f152140a082a034d426ff0ebcc447ba5cfe8ee77dfd9f91",
+    "docs/evidence/bermudan/performance/2-baseline-none.resources.json": "2b66562757d9a8e1c75778fe6e29dd9919359d459ead57e10033498d16306f0f",
+    "docs/evidence/bermudan/performance/2-baseline-none.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "docs/evidence/bermudan/performance/2-baseline-none.stdout": "22638bfc247d704fefc7bbdc40cf82934534dcb23b6f4b4dba9e7892bbb3e914",
+    "docs/evidence/bermudan/performance/2-bermudan-cash.resources.json": "3c3c8c97d55fa5e77e68b647f8d13accad8bb37339391ac12cc2810597651e52",
+    "docs/evidence/bermudan/performance/2-bermudan-cash.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "docs/evidence/bermudan/performance/2-bermudan-cash.stdout": "430432b6b7b8f5502773609da4943f9aaf14eff2e659ab4ed1a6ffea1fe1a483",
+    "docs/evidence/bermudan/performance/2-bermudan-none.resources.json": "85985f47ae0f65c9afca8984584e7249003bd595ef1b23c4cc74b41163ced96d",
+    "docs/evidence/bermudan/performance/2-bermudan-none.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "docs/evidence/bermudan/performance/2-bermudan-none.stdout": "5ee5efd460d67da2a1e0252363fe260b1c399a43a1183f41aaf687dda2b49672",
+    "docs/evidence/bermudan/performance/2-candidate-cash.resources.json": "0cadf3e7bb62d8b702d90587c38c9fc2ed32a809147420405a7a88c4d7c4356c",
+    "docs/evidence/bermudan/performance/2-candidate-cash.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "docs/evidence/bermudan/performance/2-candidate-cash.stdout": "96cf073aa9b02bac2fa75061366825d9712aecf1e36feb965c77d63c37ecb938",
+    "docs/evidence/bermudan/performance/2-candidate-none.resources.json": "4d5aa46efe95b69ed79cb4dc87759c8b95f52f485df2647227b265a804a86345",
+    "docs/evidence/bermudan/performance/2-candidate-none.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "docs/evidence/bermudan/performance/2-candidate-none.stdout": "0a31ed3a90afe957930055497882f25a30493c42cb94fef5831bd4b36b6c3d93",
+    "docs/evidence/bermudan/performance/3-baseline-cash.resources.json": "fb517ef5b2393bf1a4eb8892e04f68e3b3d26e1b1170f240d817ec3fbced02b4",
+    "docs/evidence/bermudan/performance/3-baseline-cash.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "docs/evidence/bermudan/performance/3-baseline-cash.stdout": "568ae2609bc9ed2f0773b347458fcb7deccb9943ca3da57df917acf45bb9881d",
+    "docs/evidence/bermudan/performance/3-baseline-none.resources.json": "384cb6132603da10e1d0a87d3db2ea41fec67f8f2c23c206c709bed875269661",
+    "docs/evidence/bermudan/performance/3-baseline-none.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "docs/evidence/bermudan/performance/3-baseline-none.stdout": "73057f76616b1a5b6fd3e4dbc427bbc5eadbff6774909f75378b25740b1140ea",
+    "docs/evidence/bermudan/performance/3-bermudan-cash.resources.json": "ae1a3d71376f41f26465db73a088ea14146ba62e240b3917f41c6db28c7ddac3",
+    "docs/evidence/bermudan/performance/3-bermudan-cash.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "docs/evidence/bermudan/performance/3-bermudan-cash.stdout": "aa690b32229309f722c1470d141922a323fb89eebfb2103f6cbb8692b9bf1624",
+    "docs/evidence/bermudan/performance/3-bermudan-none.resources.json": "e0bc9e84a23a44b31ad3e3dd3411f372db5df8032e6520bae824b92a9b2c89fe",
+    "docs/evidence/bermudan/performance/3-bermudan-none.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "docs/evidence/bermudan/performance/3-bermudan-none.stdout": "b7a4a990cbc0d85d2d630d8bf36e25aaeec410f55707905f19b2875ae38bf8e2",
+    "docs/evidence/bermudan/performance/3-candidate-cash.resources.json": "627baa37d3768ed74ddf581a397ebeb5cdb2bd8c3a089b25c01c0f494917469b",
+    "docs/evidence/bermudan/performance/3-candidate-cash.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "docs/evidence/bermudan/performance/3-candidate-cash.stdout": "16442091632c9d84940c4274577108273209abfe4de152a6f2dd3135c917704d",
+    "docs/evidence/bermudan/performance/3-candidate-none.resources.json": "4d4529cc349702d4e43211029e56eafa95d4705aa5fa1e52dc44457bd52d90ee",
+    "docs/evidence/bermudan/performance/3-candidate-none.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "docs/evidence/bermudan/performance/3-candidate-none.stdout": "154c757aa357e64ceda05ed05e93e0c262807fdd5cb6f51d003a3ad11527c9eb",
+    "docs/evidence/bermudan/performance/4-baseline-cash.resources.json": "c5c1df9f516f5348896ad1eccf28d347d8f720f56d5bbd3340a46f7d06596ff7",
+    "docs/evidence/bermudan/performance/4-baseline-cash.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "docs/evidence/bermudan/performance/4-baseline-cash.stdout": "ff036d570870426bcf62e59a5bc4a17e2f347edb4f3958f6f8d77b09e84a8dc0",
+    "docs/evidence/bermudan/performance/4-baseline-none.resources.json": "2d20496ef6750919452562647e8d07d12a5172ef56cb3c0a40c4319e2a1d2141",
+    "docs/evidence/bermudan/performance/4-baseline-none.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "docs/evidence/bermudan/performance/4-baseline-none.stdout": "1e6f04d5dc6d044ed1575eb89ff291dec987b72d5962af9c100fd903c78fda99",
+    "docs/evidence/bermudan/performance/4-bermudan-cash.resources.json": "afb80687de6fc7bf5ceffedf1a45b934c8fdb0895ce13f8e2374d33bd260b9a3",
+    "docs/evidence/bermudan/performance/4-bermudan-cash.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "docs/evidence/bermudan/performance/4-bermudan-cash.stdout": "e7e1eb30bd0e7120cf3a1bdf4e15a0e00ec194f0a4aa5765c4d8983317e5bdf1",
+    "docs/evidence/bermudan/performance/4-bermudan-none.resources.json": "62d8ee4ad7bb738e0d83018da21ad42d83044546cd2064030a7ffe8ea4714157",
+    "docs/evidence/bermudan/performance/4-bermudan-none.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "docs/evidence/bermudan/performance/4-bermudan-none.stdout": "92674dec2b09412e51ab6387e1a3ec491f3cbd2f084566806b9097610f25e982",
+    "docs/evidence/bermudan/performance/4-candidate-cash.resources.json": "50bc98027e6c535812b96d133d9361c8e9fd285d413051f1ee14604c6c7229fd",
+    "docs/evidence/bermudan/performance/4-candidate-cash.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "docs/evidence/bermudan/performance/4-candidate-cash.stdout": "ff19428f896ba1ea5daa154051a45698418858c46a121e5a645500fa870d4d71",
+    "docs/evidence/bermudan/performance/4-candidate-none.resources.json": "c1b9627ce7bdbd6463bbd0d4e49284da1f876481ad16b9594542e813c9968f8b",
+    "docs/evidence/bermudan/performance/4-candidate-none.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "docs/evidence/bermudan/performance/4-candidate-none.stdout": "1c1cf52cb513b5ab4e15071897e1ba19d74138a3e5733f12e628f96a5dd3c755",
+    "docs/evidence/bermudan/performance/results.json": "cef38ea0fd3a05593f2daf7836ee6dc449daee8d865b9d9e4b8c547dbf84dbd7",
+    "docs/evidence/bermudan/profile-cash.txt.gz": "60d537610aecd5fb68997093bc4b32c0c74a1f70e084b7e9d11e453505fdaac6",
+    "docs/evidence/bermudan/profile-driver.ml.txt": "54224def6522d5cb5d5f72c965fe377a9297c1ac31197e661c0aa10a8ffdba2a",
+    "docs/evidence/bermudan/profile-none.txt.gz": "39c1dee021439621320dca5b1dba6e8280427245cc621e2594666c71136fd7ce",
+    "docs/evidence/bermudan/protocol.md": "a7b97253d5844328833281a4b2383051b2390f6d3304162ac89e3f752523f9bc",
+    "docs/evidence/bermudan/quadrature-input.txt": "5db4f6474f3f0ee923abe23db321924f9fb6a9859dd9ff70506550ee0ee7d04c",
+    "docs/evidence/bermudan/quadrature.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "docs/evidence/bermudan/quadrature.tsv": "6e5e7e1055ba7e5631a2344e384575565576bdafd8daacc7b3542105f827554b",
+    "docs/evidence/bermudan/quantlib-input.txt": "65157bb2825cbea05034b9b0759cba67e3960b677fc8f148c22bd12e91942dc1",
+    "docs/evidence/bermudan/quantlib.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "docs/evidence/bermudan/quantlib.tsv": "0397f5e9acaad7a640d47249efcbdf1c24b4149856ffc0d840279efbd0494dc5",
+    "docs/evidence/bermudan/references.json": "cb46f500664a0d9841e809654803ae5b71ef75afb1117c707adc233cac5123d2",
+    "docs/evidence/bermudan/runner-controls.json": "78e7da7c88c5f374e25b755e749a6531dbd67a697376174470d3814f3998a90e",
+    "docs/evidence/bermudan/runtime-build.json": "9a40940b72e2949b2d1baf96c8fdc6db6d86200f78b6c36d77814683f22b762e",
+    "docs/evidence/bermudan/runtime/loose-initial/input.txt": "0a5d74e80683d8dab6518278cb8db87a4e9de5db2006973b9b14bae72ea33ccb",
+    "docs/evidence/bermudan/runtime/loose-initial/results.json": "5f5c122367ecb7c1c6f9d4a6ff6ff1cdcda80e8a2eab2bd190018dfe0aa60f4e",
+    "docs/evidence/bermudan/runtime/loose-initial/stdout.tsv": "fd920cf7664e190f4c6204b529a7263914b5588e4360603de5ebd4b657401611",
+    "docs/evidence/bermudan/runtime/loose-initial/stdout.tsv.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "docs/evidence/bermudan/runtime/loose-refined/input.txt": "0a5d74e80683d8dab6518278cb8db87a4e9de5db2006973b9b14bae72ea33ccb",
+    "docs/evidence/bermudan/runtime/loose-refined/results.json": "1570b91ec12a1ea3ac009354683752c74b7da97ea0037919b48afdab3a9f7a73",
+    "docs/evidence/bermudan/runtime/loose-refined/stdout.tsv": "396877a15500b5ea0c7b2c07df15bcca2ca78089584d8244acdeb42e79043b8c",
+    "docs/evidence/bermudan/runtime/loose-refined/stdout.tsv.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "docs/evidence/bermudan/runtime/primary-initial/input.txt": "76142bdd07cb302a57f4ae5204419019f4ebe8bb235dcf9523c080cf8b937892",
+    "docs/evidence/bermudan/runtime/primary-initial/results.json": "2c5ffdc9eda754c1bea058edd673ae05dd77be90d0e160095cb475830e0d6cb9",
+    "docs/evidence/bermudan/runtime/primary-initial/stdout.tsv": "8d75a24599e2e90ba3459bbddf94af0f50346f69309d8a51887bc61f25171b78",
+    "docs/evidence/bermudan/runtime/primary-initial/stdout.tsv.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "docs/evidence/bermudan/runtime/primary-refined/input.txt": "76142bdd07cb302a57f4ae5204419019f4ebe8bb235dcf9523c080cf8b937892",
+    "docs/evidence/bermudan/runtime/primary-refined/results.json": "a6733e81efb7faf059c672fd930a2a11bf134748a7714bbed91074d0da13e17b",
+    "docs/evidence/bermudan/runtime/primary-refined/stdout.tsv": "568ba4b7af9e68e43bcc87752ebdda3364b524bb9387c95b8d35ee8f01023820",
+    "docs/evidence/bermudan/runtime/primary-refined/stdout.tsv.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "docs/evidence/bermudan/validation.json": "29841f6404dc5a7e8e998004e72e56e797ab162705dacb24c247ade671c97466"
+  },
+  "replay": {
+    "development": {
+      "binaries": {
+        "american_cash": "960c40a6ffd033641052083de3ffc4f4740f7d5e6d90c4ce7e9d93bfa559a4ce",
+        "american_greeks": "32cbddee632757e8aa48465e1151429eee23c5fce1cfe4c686ba34b085fa2baf",
+        "american_iv": "4a954aeae019903d121adfe59c43a1afda9ba2f2efbada2559d5a42f4f2a9bf5",
+        "american_piecewise": "a00dcf9a37551206f92ce68f6b6028442f5de2c4c40185594402e0f8af961763",
+        "american_pricing": "c096a06e076a87327e09487152c13435a8c046fa33b19708c8749d64e1648ac8",
+        "bermudan": "4cb9033a02eb67046429c4c7c50da680823c128e62efaf645860a888d5516b11"
+      },
+      "finished": "2026-11-28T21:36:01Z",
+      "greek_rows": 920,
+      "inverses": {
+        "initial": {
+          "accepted": 26,
+          "bytes_identical": true,
+          "refused": 4
+        },
+        "refined": {
+          "accepted": 30,
+          "bytes_identical": true,
+          "refused": 0
+        },
+        "tight": {
+          "accepted": 30,
+          "bytes_identical": true,
+          "refused": 0
+        }
+      },
+      "load_after": [
+        6.14208984375,
+        15.02587890625,
+        15.35595703125
+      ],
+      "load_before": [
+        24.8876953125,
+        20.720703125,
+        17.162109375
+      ],
+      "price_outcomes": 572,
+      "settings": {
+        "american-loose-False": {
+          "counts": {
+            "pass": 19,
+            "runtime_unavailable": 18,
+            "unresolved_reference": 4
+          },
+          "identical": true,
+          "rows": 41
+        },
+        "american-loose-True": {
+          "counts": {
+            "pass": 32,
+            "runtime_unavailable": 3,
+            "unresolved_reference": 6
+          },
+          "identical": true,
+          "rows": 41
+        },
+        "american-primary-False": {
+          "counts": {
+            "pass": 18,
+            "runtime_unavailable": 22,
+            "unresolved_reference": 1
+          },
+          "identical": true,
+          "rows": 41
+        },
+        "american-primary-True": {
+          "counts": {
+            "pass": 17,
+            "runtime_unavailable": 23,
+            "unresolved_reference": 1
+          },
+          "identical": true,
+          "rows": 41
+        },
+        "bermudan-loose-False": {
+          "counts": {
+            "pass": 18,
+            "runtime_unavailable": 14
+          },
+          "identical": true,
+          "rows": 32
+        },
+        "bermudan-loose-True": {
+          "counts": {
+            "pass": 26,
+            "reference_too_wide": 5,
+            "runtime_unavailable": 1
+          },
+          "identical": true,
+          "rows": 32
+        },
+        "bermudan-primary-False": {
+          "counts": {
+            "pass": 14,
+            "runtime_unavailable": 18
+          },
+          "identical": true,
+          "rows": 32
+        },
+        "bermudan-primary-True": {
+          "counts": {
+            "pass": 16,
+            "runtime_unavailable": 16
+          },
+          "identical": true,
+          "rows": 32
+        },
+        "cash-loose-False": {
+          "counts": {
+            "pass": 13,
+            "runtime_unavailable": 17
+          },
+          "identical": true,
+          "rows": 30
+        },
+        "cash-loose-True": {
+          "counts": {
+            "pass": 29,
+            "runtime_unavailable": 1
+          },
+          "identical": true,
+          "rows": 30
+        },
+        "cash-primary-False": {
+          "counts": {
+            "pass": 11,
+            "runtime_unavailable": 19
+          },
+          "identical": true,
+          "rows": 30
+        },
+        "cash-primary-True": {
+          "counts": {
+            "pass": 12,
+            "runtime_unavailable": 18
+          },
+          "identical": true,
+          "rows": 30
+        },
+        "greeks-loose-False": {
+          "counts": {
+            "pass": 44,
+            "runtime_unavailable": 184,
+            "unresolved_reference": 2
+          },
+          "identical": true,
+          "rows": 230
+        },
+        "greeks-loose-True": {
+          "counts": {
+            "pass": 80,
+            "runtime_unavailable": 77,
+            "unresolved_reference": 73
+          },
+          "identical": true,
+          "rows": 230
+        },
+        "greeks-primary-False": {
+          "counts": {
+            "pass": 34,
+            "runtime_unavailable": 194,
+            "unresolved_reference": 2
+          },
+          "identical": true,
+          "rows": 230
+        },
+        "greeks-primary-True": {
+          "counts": {
+            "pass": 29,
+            "runtime_unavailable": 199,
+            "unresolved_reference": 2
+          },
+          "identical": true,
+          "rows": 230
+        },
+        "piecewise-loose-False": {
+          "counts": {
+            "pass": 17,
+            "runtime_unavailable": 23
+          },
+          "identical": true,
+          "rows": 40
+        },
+        "piecewise-loose-True": {
+          "counts": {
+            "pass": 36,
+            "reference_too_wide": 4
+          },
+          "identical": true,
+          "rows": 40
+        },
+        "piecewise-primary-False": {
+          "counts": {
+            "pass": 14,
+            "runtime_unavailable": 26
+          },
+          "identical": true,
+          "rows": 40
+        },
+        "piecewise-primary-True": {
+          "counts": {
+            "pass": 14,
+            "runtime_unavailable": 26
+          },
+          "identical": true,
+          "rows": 40
+        }
+      },
+      "started": "2026-11-28T21:34:06Z",
+      "worktree_clean": true
+    },
+    "release": {
+      "binaries": {
+        "american_cash": "6ab38a8875e20c932574639859d2fdc85cd28cb1f3ae8c2eeffc6ce1a88410e4",
+        "american_greeks": "efdd2571f63008d2227e2946e6c2e5e57e1ef6d3b440deeabba556e484558e5e",
+        "american_iv": "fc44bb8bdb23a8dd090a1256290814a1b2f6d16515dd807f1820319ca9ed7b68",
+        "american_piecewise": "17b3483963f085ea953957ff13f09f8b1569c10d46392162e4d7f24a321833d7",
+        "american_pricing": "726e70e3e893f3a54bbadf8611c7f131eb4db11c7515ff706eab92cea6d84a15",
+        "bermudan": "5524557f1356461e8078382db9de549edfe4d13ad1df0d62bfe63e72403bd20b"
+      },
+      "finished": "2026-11-28T21:39:29Z",
+      "greek_rows": 920,
+      "inverses": {
+        "initial": {
+          "accepted": 26,
+          "bytes_identical": true,
+          "refused": 4
+        },
+        "refined": {
+          "accepted": 30,
+          "bytes_identical": true,
+          "refused": 0
+        },
+        "tight": {
+          "accepted": 30,
+          "bytes_identical": true,
+          "refused": 0
+        }
+      },
+      "load_after": [
+        6.10498046875,
+        11.8798828125,
+        14.06396484375
+      ],
+      "load_before": [
+        12.16796875,
+        15.2216796875,
+        15.42236328125
+      ],
+      "price_outcomes": 572,
+      "settings": {
+        "american-loose-False": {
+          "counts": {
+            "pass": 19,
+            "runtime_unavailable": 18,
+            "unresolved_reference": 4
+          },
+          "identical": true,
+          "rows": 41
+        },
+        "american-loose-True": {
+          "counts": {
+            "pass": 32,
+            "runtime_unavailable": 3,
+            "unresolved_reference": 6
+          },
+          "identical": true,
+          "rows": 41
+        },
+        "american-primary-False": {
+          "counts": {
+            "pass": 18,
+            "runtime_unavailable": 22,
+            "unresolved_reference": 1
+          },
+          "identical": true,
+          "rows": 41
+        },
+        "american-primary-True": {
+          "counts": {
+            "pass": 17,
+            "runtime_unavailable": 23,
+            "unresolved_reference": 1
+          },
+          "identical": true,
+          "rows": 41
+        },
+        "bermudan-loose-False": {
+          "counts": {
+            "pass": 18,
+            "runtime_unavailable": 14
+          },
+          "identical": true,
+          "rows": 32
+        },
+        "bermudan-loose-True": {
+          "counts": {
+            "pass": 26,
+            "reference_too_wide": 5,
+            "runtime_unavailable": 1
+          },
+          "identical": true,
+          "rows": 32
+        },
+        "bermudan-primary-False": {
+          "counts": {
+            "pass": 14,
+            "runtime_unavailable": 18
+          },
+          "identical": true,
+          "rows": 32
+        },
+        "bermudan-primary-True": {
+          "counts": {
+            "pass": 16,
+            "runtime_unavailable": 16
+          },
+          "identical": true,
+          "rows": 32
+        },
+        "cash-loose-False": {
+          "counts": {
+            "pass": 13,
+            "runtime_unavailable": 17
+          },
+          "identical": true,
+          "rows": 30
+        },
+        "cash-loose-True": {
+          "counts": {
+            "pass": 29,
+            "runtime_unavailable": 1
+          },
+          "identical": true,
+          "rows": 30
+        },
+        "cash-primary-False": {
+          "counts": {
+            "pass": 11,
+            "runtime_unavailable": 19
+          },
+          "identical": true,
+          "rows": 30
+        },
+        "cash-primary-True": {
+          "counts": {
+            "pass": 12,
+            "runtime_unavailable": 18
+          },
+          "identical": true,
+          "rows": 30
+        },
+        "greeks-loose-False": {
+          "counts": {
+            "pass": 44,
+            "runtime_unavailable": 184,
+            "unresolved_reference": 2
+          },
+          "identical": true,
+          "rows": 230
+        },
+        "greeks-loose-True": {
+          "counts": {
+            "pass": 80,
+            "runtime_unavailable": 77,
+            "unresolved_reference": 73
+          },
+          "identical": true,
+          "rows": 230
+        },
+        "greeks-primary-False": {
+          "counts": {
+            "pass": 34,
+            "runtime_unavailable": 194,
+            "unresolved_reference": 2
+          },
+          "identical": true,
+          "rows": 230
+        },
+        "greeks-primary-True": {
+          "counts": {
+            "pass": 29,
+            "runtime_unavailable": 199,
+            "unresolved_reference": 2
+          },
+          "identical": true,
+          "rows": 230
+        },
+        "piecewise-loose-False": {
+          "counts": {
+            "pass": 17,
+            "runtime_unavailable": 23
+          },
+          "identical": true,
+          "rows": 40
+        },
+        "piecewise-loose-True": {
+          "counts": {
+            "pass": 36,
+            "reference_too_wide": 4
+          },
+          "identical": true,
+          "rows": 40
+        },
+        "piecewise-primary-False": {
+          "counts": {
+            "pass": 14,
+            "runtime_unavailable": 26
+          },
+          "identical": true,
+          "rows": 40
+        },
+        "piecewise-primary-True": {
+          "counts": {
+            "pass": 14,
+            "runtime_unavailable": 26
+          },
+          "identical": true,
+          "rows": 40
+        }
+      },
+      "started": "2026-11-28T21:37:34Z",
+      "worktree_clean": true
+    }
+  },
+  "retained_baseline": "docs/evidence/american-remaining-allocation/exponential/raw.tar.gz (qualification/*-candidate)",
+  "retained_baseline_sha256": "657d0b8ff1c3fbacee4b2a95d1968647dd17f37c72a58bee99a3a40f1264a590",
+  "schema": 1,
+  "scope": "Engineering qualification evidence; replay identity over retained independent scores. No release, tag, reviewer or owner decision.",
+  "toolchain": {
+    "flambda": "true",
+    "machine": "arm64",
+    "ocaml": "5.3.0",
+    "platform": "macOS-27.2.1-arm64-arm-64bit-Mach-O",
+    "python": "3.15.2 (main, Oct 25 2026, 16:57:51) [Clang 21.0.0 (clang-2100.3.34.2)]"
+  }
+}

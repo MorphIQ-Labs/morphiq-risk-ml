@@ -17,3 +17,46 @@
  (alias runtest)
  (action
   (run %{exe:exchange_price.exe})))
+
+(executable
+ (name american_price)
+ (modules american_price)
+ (libraries morphiq_risk))
+
+(rule
+ (alias runtest)
+ (action
+  (run %{exe:american_price.exe})))
+
+(executable
+ (name american_cash_price)
+ (modules american_cash_price)
+ (modes byte exe)
+ (libraries morphiq_risk))
+
+(rule
+ (alias runtest)
+ (action
+  (run %{exe:american_cash_price.exe})))
+
+(executable
+ (name bermudan_price)
+ (modules bermudan_price)
+ (modes byte exe)
+ (libraries morphiq_risk))
+
+(rule
+ (alias runtest)
+ (action
+  (run %{exe:bermudan_price.exe})))
+
+(executable
+ (name american_batch)
+ (modules american_batch)
+ (modes byte exe)
+ (libraries morphiq_risk))
+
+(rule
+ (alias runtest)
+ (action
+  (run %{exe:american_batch.exe})))
